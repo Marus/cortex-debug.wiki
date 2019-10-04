@@ -1,4 +1,4 @@
-### Basic SWO Output Configuration
+# Basic SWO Output Configuration
 
 Simple SWO ascii console, CPU running at 72MHz, SWO at 2MHz, SWO data comes from probe itself (eg. ST-LINK)
 ```json
@@ -18,6 +18,25 @@ Simple SWO ascii console, CPU running at 72MHz, SWO at 2MHz, SWO data comes from
 }
 ```
 
-### Advanced Decoder Creation
+## ARM basic config
+This example expects [CMSIS](https://github.com/ARM-software/CMSIS_5) usage
 
-### Output Graphing
+Init 
+```c
+/* Select the SWO interface */
+DBGMCU->CR &= DBGMCU_CR_TRACE_MODE_Msk;
+
+/* Enable the TRACE interface */
+DBGMCU->CR |= DBGMCU_CR_TRACE_IOEN;
+```
+
+Send character
+```c
+ITM_SendChar(character);
+```
+
+Note: Don't forget to properly configure SWO pin.
+
+# Advanced Decoder Creation
+
+# Output Graphing
