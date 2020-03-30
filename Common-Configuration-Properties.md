@@ -8,15 +8,17 @@
 
 ### `debuggerArgs`
 
+### `serverArgs`
+
 ### `svdFile`
+
+### `demangle`
 
 ## SWO Output
 
 ### `swoConfig`
 
 ## Advanced Configuration
-
-### `armToolchainPath`
 
 ### `preAttachCommands`
 
@@ -38,6 +40,12 @@
 
 ### `overrideGDBServerStartedRegex`
 
+### `numberOfProcessors`
+
+### `targetProcessor`
+
 ### `armToolchainPath`
+
+### `toolchainPrefix`
 
 ### `showDevDebugOutput`
