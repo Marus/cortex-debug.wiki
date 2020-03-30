@@ -1,3 +1,7 @@
 ### `configFiles`
 
 ### `searchDir`
+
+### `openOCDPreConfigLaunchCommands`
+
+### `openOCDLaunchCommands`
