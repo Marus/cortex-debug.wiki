@@ -16,7 +16,7 @@
 
 ## Advanced Configuration
 
-### armToolchainPath
+### `armToolchainPath`
 
 ### `preAttachCommands`
 
