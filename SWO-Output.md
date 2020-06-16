@@ -52,10 +52,10 @@ Note: Don't forget to properly configure SWO pin.
             "executable": "NucleoProject.elf",
             "name": "Debug (OpenOCD)",
             "device": "STM32F303",
-            "svdFile": "../scripts/openOCD/STM32F303.svd",  // from Google search
+            "svdFile": "../scripts/openOCD/STM32F303.svd",
             "showDevDebugOutput": false,
             "configFiles": [
-                "board/st_nucleo_f3.cfg"    // OpenOCD board configuration (in the OpenOCD/scripts folder)
+                "board/st_nucleo_f3.cfg"
             ],
             "swoConfig": 
             {
@@ -63,21 +63,21 @@ Note: Don't forget to properly configure SWO pin.
                 "decoders": [
                     {
                         "type": "graph",
-                        "port": 0,      // ITM (Instrumentation Trace Macrocell) stimulus port
+                        "port": 0,      
                         "encoding": "unsigned",
-                        "graphId": "1", // ID of the corresponding graph plot
+                        "graphId": "1", 
                         "scale": 1
                     },
                     {
                         "type": "graph",
-                        "port": 1,      // ITM (Instrumentation Trace Macrocell) stimulus port
+                        "port": 1,      
                         "encoding": "unsigned",
-                        "graphId": "2", // ID of the corresponding graph plot
+                        "graphId": "2", 
                         "scale": 1
                     },
                 ],
-                "cpuFrequency": 75000000,   // Configured CPU speed
-                "swoFrequency":  2000000,   // Maximum speed of ST-Link/V2
+                "cpuFrequency": 75000000,   
+                "swoFrequency":  2000000,   
                 "source": "probe",
             },
             "graphConfig": [
@@ -90,12 +90,12 @@ Note: Don't forget to properly configure SWO pin.
                     "minimum": 0,
                     "plots": [
                         {
-                            "graphId": "1", // ID as reference for a decoder
+                            "graphId": "1", 
                             "label": "data 1",
                             "color": "#53753c"
                         },
                         {
-                            "graphId": "2", // ID as reference for a decoder
+                            "graphId": "2", 
                             "label": "data 2",
                             "color": "#955f20"
                         }
@@ -125,5 +125,5 @@ uint8_t ITM_SendChar(uint8_t ch, size_t const port)
 ### VSCode Cortex Debug output graph
 ![](https://i.imgur.com/fliEBK7.png)
 
-Note that the maximum stable data rate with ST-Link/V2 is about 8kiB/s, the implementation of the Graph however does limit the data rate even further. The graph will skip samples, if the data rate is too high.
+Note that the maximum stable data rate with ST-Link/V2 is about 8kSamp/s for uint8 data, the implementation of the Graph however does limit the data rate even further. The graph will skip samples, if the data rate is too high.
 
