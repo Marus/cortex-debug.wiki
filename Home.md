@@ -11,3 +11,10 @@ Cortex-Debug is an extension to add debugging capabilities for ARM Cortex-M devi
 * PyOCD (https://github.com/mbedmicro/pyOCD)
 * OpenOCD (Note: For OpenOCD we recommend building your own install from source or using the versions from https://github.com/gnu-mcu-eclipse/openocd/releases as the last official release is very out-dated)
 * QEMU Emulated Environment
+
+### Publications with configuration examples you may find useful
+* [VSCode ARM Cortex-M debugging](https://higaski.at/vscode-arm-cortex-m-debugging/)
+* [Cortex-Debug for Visual Studio Code](https://lonesometraveler.github.io/2020/03/27/debug.html)
+* [Cortex-debug debugger introduction](https://blog.csdn.net/qq_40833810/article/details/106713462)
+* [A Deep Dive into ARM Cortex-M Debug Interfaces](https://interrupt.memfault.com/blog/a-deep-dive-into-arm-cortex-m-debug-interfaces)
+* [How to use VSCode to build a SIG MESH development environment](https://www.programmersought.com/article/45004258269/)
