@@ -20,7 +20,7 @@ Cortex-Debug is an extension to add debugging capabilities for ARM Cortex-M devi
 * [How to use VSCode to build a SIG MESH development environment](https://www.programmersought.com/article/45004258269/)
 ### How to build current OpenOCD version on Windows?
 It is actually quite simple.
-1. Download and install **MSYS2**, strictly follow all step-by-step MSYS2 package install instructions from https://www.msys2.org
+1. Download and install **MSYS2**, strictly follow all step-by-step package install instructions from https://www.msys2.org
 1. Run **MSYS2 MSYS** app and:
     * install LIBUSB package: `pacman -S mingw-w64-x86_64-libusb`
     * install Git package: `pacman -S git`
