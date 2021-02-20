@@ -33,4 +33,4 @@ It is actually quite simple.
     * `cd code`
     * `./bootstrap`
     * `contrib/cross-build.sh`
-1. Buid output can be found in the `openocd/-root/usr` directory. That is all.
+1. Buid output can be found in the `code/-root/usr` directory. That is all.
