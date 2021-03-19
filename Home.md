@@ -9,7 +9,7 @@ Cortex-Debug is an extension to add debugging capabilities for ARM Cortex-M devi
 * Texane's St-Link Utils (https://github.com/stlink-org/stlink)
 * Black Magic Probe Embedded GDB server (https://github.com/blacksphere/blackmagic/wiki)
 * PyOCD (https://github.com/mbedmicro/pyOCD)
-* OpenOCD (Note: Please use the latest version, 0.11.0-rc1 when writing this, [prebuilt binaries for windows](https://github.com/ntfreak/openocd/suites/1638965716/artifacts/30318150))
+* OpenOCD (Note: Please use the latest version, 0.11.0 when writing this, [prebuilt binaries for windows](https://github.com/ntfreak/openocd/releases/tag/v0.11.0))
 * QEMU Emulated Environment
 
 ### Publications with configuration examples you may find useful
@@ -27,8 +27,8 @@ It is actually quite simple.
 1. Run **MSYS2 MinGW 64-bit** app and execute:
     * `git ls-remote --tags git://git.code.sf.net/p/openocd/code`  
     to find the latest (pre)released OpenOCD version
-    * `git clone --depth 1 --branch v0.11.0-rc2 git://git.code.sf.net/p/openocd/code`  
-    replace `v0.11.0-rc2`  with the version you would like to build,  
+    * `git clone --depth 1 --branch v0.11.0 git://git.code.sf.net/p/openocd/code`  
+    replace `v0.11.0`  with the version you would like to build,  
     omit the `--baranch <tag>` part to get daily build version
     * `cd code`
     * `./bootstrap`
