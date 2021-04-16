@@ -23,6 +23,7 @@
 Model number of your microcontroller.
 
 ### `rtos`
+An `rtos` is a JLink GDB Server plugin and is passed directly to the server with the -rtos option. The value of the `rtos` should conform to JLinkGDBServer expected format. See section 4.2.5 in the [Users Manual](https://www.segger.com/downloads/jlink/UM08001)
 
 ### `ipAddress`
 
