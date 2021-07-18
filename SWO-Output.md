@@ -17,6 +17,34 @@ Simple SWO ascii console, CPU running at 72MHz, SWO at 2MHz, SWO data comes from
     ]
 }
 ```
+Depending on the gdb-server (OpenOCD, JLink, etc.) the `source` can be different. The `source` is the method to acquire SWO data from the gdb-server. SWO data may be served using a 'probe', 'socket' (tcp), 'file', 'fifo', 'serial' (serial-port), etc. `file` based methods are unreliable, so a `fifo` is used on Unix/Mac. Where available a `socket` is always the preferred method. Following are the currently supported `source` types and how they are interpreted.
+
+| Server  | SWO input methods supported
+| :---    | :---
+| OpenOCD | `probe/file/socket` use a tcp port. `serial` also supported
+| pyocd   | `probe/file/socket` use a tcp port. `serial` also supported 
+| stutil  | `serial` |
+| external| `probe` implies a file (windows) and a FIFO on other platforms.
+|         | `file`, `socket` and `serial` also supported with their intended meaning
+
+Cortex-Debug will auto-configure the server as required, but you can provide overrides. With an `exrernal` server, where a server is launched outside of this extension, all configuration has to be done manually (via overrides)
+
+SWO is only useful if you have one or more decoders. A decoder tells this extension how to handle the data stream from SWO. Since SWO supports multiple ports, you can have each port go to a decoder. Following are the decoder types
+| Decoder type | Handling of the data
+| :---         | :---
+| `console`    | Data is interpreted as human-readable text with a given encoding
+|              | ('utf8' is the default). You can find the output in the `OUTPUT`
+|              | tab (use the drop-down to select the SWO output)
+| `binary`     | This is similar to `console` but data is interpreted as a binary
+|              | stream like signed, unsigned, float, etc., and the result is displayed
+|              | as hex values. Each line in the output window will contain a 
+|              | _timestamp hex-value - decoded-value - scaled-value_
+| `graph`      | This is also interpreted as binary data but is useful for plotting graphs
+|              | Each such decoder has a `graphId` (arbitrary user-defined name) that can
+|              | be later used in a graph. See **[Output Graphing](#graphing)**
+| `advanced`   | This is where you provide a custom JavaScript module to interpret the data
+|              | For each chunk of data received, an event is generated that your module
+|              | can subscribe to. See [source code here](https://github.com/Marus/cortex-debug/blob/eda3058e580f70af9b512d0c2307a97d8d70ecd6/src/frontend/swo/decoders/advanced.ts#L67)
 
 ## ARM basic config
 This example expects [CMSIS](https://github.com/ARM-software/CMSIS_5) usage
@@ -35,11 +63,11 @@ Send character
 ITM_SendChar(character);
 ```
 
-Note: Don't forget to properly configure SWO pin.
+**Note: Don't forget to properly configure SWO pin. Some devices may have a clock that controls the TPIU that needs to be configured**
 
 # Advanced Decoder Creation
 
-# Output Graphing
+# Output Graphing {#graphing}
 
 ## Example of a time series graph with two lines
 
