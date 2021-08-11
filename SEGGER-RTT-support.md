@@ -19,7 +19,7 @@ In the classical VSCode way of doing things, you control everything via the `lau
 
 # Primary properties
 
-There is only one proper needed to get going. `enabled`.
+There is only one proper needed to get started. `enabled`.
 
 | Property | Type     | Default | Description        |
 | :------- | :------- | :------ | :----------------- |
@@ -32,4 +32,14 @@ There is only one proper needed to get going. `enabled`.
 
 # Decoders
 
-This is almost identical to our SWO implementation but added
+This is almost identical to our SWO implementation but added some properties for allowing bi-directional communication. There are four types of decoders
+1. `console`: As the name implies, a VSCode terminal is used to stream text to and from the FW
+2. `binary`: This also uses the terminal but assumes the data stream is binary format and prints values in hex format. It is still bidirectional. All data is currently assumed to be 4 bytes long, little-endian
+3. `graph`: This is used to create charts and graphs Data is streamed from the RTT channel and routed to a graph/plot generator. All data is currently assumed to be 4 bytes long, little-endian
+4. `advanced`: You supply your own javascript code to handle the data stream
+
+## Console and Binary properties
+
+| Property | Type     | Default | Description        |
+| :------- | :------- | :------ | :----------------- |
+| enabled  | boolean  | "true"  | Global enable/disable for RTT functionality |
