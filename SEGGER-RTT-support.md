@@ -84,7 +84,7 @@ While not fully tested, you can have both SWO and RTT graphs in one program and 
                 ]
             }
 ```
-
+[[images/rtt-console.png]]
 ### Binary decoder
 ```
             "rttConfig": {
@@ -99,3 +99,4 @@ While not fully tested, you can have both SWO and RTT graphs in one program and 
                 ]
             }
 ```
+[[images/rtt-binary.png]]
