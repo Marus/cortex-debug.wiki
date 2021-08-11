@@ -43,7 +43,7 @@ There is only one proper needed to get started. `enabled`.
 | searchId | string | "SEGGER RTT" | OpenOCD only. the string to search for at the beginning of the RTT CB |
 | polling_interval | number | 0    | 0 means use gdb-server default. Or use a number in milliseconds |
 | decoders | array | N/A    | N/A  | An array of decoders. See Decoders |
-| clearSearch | boolean | false | Temporary workaround for OpenOCD users. Still may not work until OpenOCD is patched |
+| clearSearch | boolean | false | When true, clears the search-string. Only applicable when address is \"auto\". Potential workaround for OpenOCD users until it is patched |
 
 # Decoders
 
