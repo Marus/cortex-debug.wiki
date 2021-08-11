@@ -61,5 +61,9 @@ This is almost identical to our SWO implementation but added some properties for
 |           |        |          | `"disabled"`: All keystrokes are ignored |
 | graphId   | string | ""       | Required when type is "graph". This is the name of the decoder than can be referenced when generating plots/graphs |
 | decoder   | string |          | Required when type = "advanced". Path to a javascript module to implement the decoding functionality |
-| config    | object |          | When type = "advanced". arbitrary JSON data that is used by the "advanced" decoder |
-| ports     | integer[] |       | An array of channel numbers that the "advanced" processor handles. Not valid for any other decoder type |
+| config    | object | {}       | When type = "advanced". arbitrary JSON data that is used by the "advanced" decoder |
+| ports     | integer[] | []    | An array of channel numbers that the "advanced" processor handles. Not valid for any other decoder type |
+
+## Output Graphing {#graphing}
+
+This is identical to the SWO graphing. In fact you can have both SWO and RTT graphs in one program and display both. Requirement is that all `graphId` be unique. See https://github.com/Marus/cortex-debug/wiki/SWO-Output#output-graphing-graphing
