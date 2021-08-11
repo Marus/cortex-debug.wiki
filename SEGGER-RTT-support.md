@@ -77,9 +77,9 @@ This is almost identical to our SWO implementation but added some properties for
 
 ## Output Graphing {#graphing}
 
-This is identical to the SWO graphing. See https://github.com/Marus/cortex-debug/wiki/SWO-Output#output-graphing-graphing
+This is identical to the SWO graphing. See https://github.com/Marus/cortex-debug/wiki/SWO-Output#output-graphing-graphing Of particular interest is the `"graphConfig"` that has details on how to produce a plot/graph.
 
-While not fully tested, you can have both SWO and RTT graphs in one program and display both. The requirement is that all `graphId` be unique. 
+While not fully tested, you can have both SWO and RTT graphs in one program and display both. The requirement is that all `graphId` be unique.
 
 ## Examples {#examples}
 ### Console decoder example
