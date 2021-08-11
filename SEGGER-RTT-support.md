@@ -15,6 +15,9 @@ Cortex-Debug automates the setup of RTT on the host side, while still allowing c
 * Note: JLink GDB Server has a limitation that it only exposes one channel (channel 0). There is another artifact with RTT channels where you may see output from a previous run at the very beginning.
 * Note: This implementation does not support Virtual Terminals that you see in the JLink RTTViewer. All output goes to the same terminal.
 
+# Known issues
+* OpenOCD may not work for everyone. This gdb-server queries checks for the existence of the RTT block as it starts much before main and never tries again. You can set `clearSearch` to `false` to partially work around this. It may still not work the first time the board is powered up or work wrongly if the RTT control block has moved. We are trying to patch OpenOCD but it could take a while since there are so many forks
+
 # Integrate RTT FW into your project
 
 The best way to do this is to use the FW that is distributed with any release of JLink Software. You may have to register but it is a free download.
@@ -40,6 +43,7 @@ There is only one proper needed to get started. `enabled`.
 | searchId | string | "SEGGER RTT" | OpenOCD only. the string to search for at the beginning of the RTT CB |
 | polling_interval | number | 0    | 0 means use gdb-server default. Or use a number in milliseconds |
 | decoders | array | N/A    | N/A  | An array of decoders. See Decoders |
+| clearSearch | boolean | false | Temporary workaround for OpenOCD users. Still may not work until OpenOCD is patched |
 
 # Decoders
 
@@ -83,10 +87,11 @@ While not fully tested, you can have both SWO and RTT graphs in one program and 
 
 ## Examples {#examples}
 ### Console decoder example
-```
+```JSON
             "rttConfig": {
                 "enabled": true,
                 "address": "auto",
+                // "clearSearch": false    // OpenOCD users may have to un-comment this
                 "decoders": [
                     {
                         "port": 0,
@@ -97,9 +102,10 @@ While not fully tested, you can have both SWO and RTT graphs in one program and 
 ```
 [[images/rtt-console.png]]
 ### Binary decoder example
-```
+```JSON
             "rttConfig": {
                 "enabled": true,
+                // "clearSearch": false    // OpenOCD users may have to un-comment this
                 "address": "auto",
                 "decoders": [
                     {
