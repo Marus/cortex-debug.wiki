@@ -15,7 +15,18 @@ Cortex-Debug automates the setup of RTT on the host side, while still allowing c
 * Note: JLink GDB Server has a limitation that it only exposes one channel (channel 0). There is another artifact with RTT channels where you may see output from a previous run at the very beginning.
 * Note: This implementation does not support Virtual Terminals that you see in the JLink RTTViewer. All output goes to the same terminal.
 
-In the classical VSCode way of doing things, you control everything via the `launch.json` file.
+# Integrate RTT FW into your project
+
+The best way to do this is to use the FW that is distributed with any release of JLink Software. You may have to register but it is a free download.
+
+https://www.segger.com/downloads/jlink/
+
+Once installed, you can find the FW and examples in `<install-dir>/Samples/RTT`. There is a zip file that contains the FW. The FW is free to use but please do read the licensing included in the zip file. Although, it has been very stable, use the latest version. Beware of the copies on the web of this and they can be a bit out of date.
+
+Channel 0, gets automatically configured but you can initialize the other channels by supplying the memory required. Although very simple, we do recommend studying the firmware and the examples. Also, do not change the data structures or the identifier string as this may cause incompatibilities.
+
+# Get started
+In the classical VSCode way of doing things, you control everything via the `launch.json` file -- dialog boxes, etc.
 
 # Primary properties
 
@@ -71,7 +82,7 @@ This is identical to the SWO graphing. See https://github.com/Marus/cortex-debug
 While not fully tested, you can have both SWO and RTT graphs in one program and display both. The requirement is that all `graphId` be unique. 
 
 ## Examples
-### Console decoder
+### Console decoder example
 ```
             "rttConfig": {
                 "enabled": true,
@@ -85,7 +96,7 @@ While not fully tested, you can have both SWO and RTT graphs in one program and 
             }
 ```
 [[images/rtt-console.png]]
-### Binary decoder
+### Binary decoder example
 ```
             "rttConfig": {
                 "enabled": true,
@@ -99,4 +110,7 @@ While not fully tested, you can have both SWO and RTT graphs in one program and 
                 ]
             }
 ```
+Note that the binary decoder outputs a line every four bytes and buffers any incomplete data until more bytes arrive.
 [[images/rtt-binary.png]]
+
+In the pictures above, we combined both console and binary decoders although they both use channel '0'.
