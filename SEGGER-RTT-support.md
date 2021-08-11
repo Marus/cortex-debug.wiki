@@ -81,7 +81,7 @@ This is identical to the SWO graphing. See https://github.com/Marus/cortex-debug
 
 While not fully tested, you can have both SWO and RTT graphs in one program and display both. The requirement is that all `graphId` be unique. 
 
-## Examples
+## Examples {#Examples}
 ### Console decoder example
 ```
             "rttConfig": {
