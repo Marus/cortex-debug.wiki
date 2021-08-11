@@ -23,7 +23,7 @@ There is only one proper needed to get started. `enabled`.
 
 | Property | Type     | Default | Description        |
 | :------- | :------- | :------ | :----------------- |
-| enabled  | boolean  | "true"  | Global enable/disable for RTT functionality |
+| enabled  | boolean  | false   | Global enable/disable for RTT functionality |
 | address  | string   | "auto"  | Start address to search for RTT control block (CB). Use a hex (0x prefix) or decimal number |
 | searchSize | number | 16      | OpenOCD only. Number of bytes to search for the beginning of RTT CB |
 | searchId | string | "SEGGER RTT" | OpenOCD only. the string to search for at the beginning of the RTT CB |
@@ -38,8 +38,28 @@ This is almost identical to our SWO implementation but added some properties for
 3. `graph`: This is used to create charts and graphs Data is streamed from the RTT channel and routed to a graph/plot generator. All data is currently assumed to be 4 bytes long, little-endian
 4. `advanced`: You supply your own javascript code to handle the data stream
 
-## Console and Binary properties
+## Decoder properties
 
 | Property | Type     | Default | Description        |
 | :------- | :------- | :------ | :----------------- |
-| enabled  | boolean  | "true"  | Global enable/disable for RTT functionality |
+| port  | integer  | 0  | This is the RTT `channel` #. Also called RTT Buffer Index. We use the same nomenclature for both RTT and SWO so it is called `port` |
+| type  | string   | "console" | Default: A bi-directional text input/ouput, shown in a Terminal window |
+|       |          | "binary"  | A bi-directional binary data, decoded text shown in a Terminal window. See also `encoding` |
+|       |          | "graph"    | A unidirectional decoder similar to "binary", but decoded data is used in plotting |
+|       |          | "advanced" | User defined decoder in JavaScript |
+| label | string   | ""         | A label to use for a Terminal Window or a plot. A default one is provided if empty |
+| prompt | string  | ""         | A prompt for "console" and "binary" terminals. A default one is provided if empty |
+| noprompt | boolean | false    | Totally disable any prompt if true |
+| noclear  | boolean | false    | Normally the terminals are cleared on a new session. If this option is set to `true`, then new output is simply appended |
+| logfile  | string  | ""       | The raw data read from the RTT channel is saved to a log file. The `noclear` options also applies to log files |
+| encoding | string  | ""       | Binary and Graph types. Encoding for parsing binary data. "unsigned" (Default), "signed", "Q16.16" and "float" are valid values |
+| scale    | number  | 1.0      | For "binary" and "graph" types. The decoded values are multiplied by this number |
+| inputmode | string | "cooked  | Valid values are "cooked", "raw", "rawecho", "disabled". These names resemble the good old Unix `stty` modes |
+|           |        |          | `"cooked"`: The input is handled a line at a time, and bash style line editing is supported. The data is sent to the FW, when Enter/Return key is pressed" |
+|           |        |          | `"raw"`: Zero input processing is done. Keys are sent to the FW as you type. The FW has to do any input processing it wishes to do. Not even backspace will work as expected |
+|           |        |          | `"rawecho"`: Same as `"raw"` except characters are echoed and new-lines are handled |
+|           |        |          | `"disabled"`: All keystrokes are ignored |
+| graphId   | string | ""       | Required when type is "graph". This is the name of the decoder than can be referenced when generating plots/graphs |
+| decoder   | string |          | Required when type = "advanced". Path to a javascript module to implement the decoding functionality |
+| config    | object |          | When type = "advanced". arbitrary JSON data that is used by the "advanced" decoder |
+| ports     | integer[] |       | An array of channel numbers that the "advanced" processor handles. Not valid for any other decoder type |
