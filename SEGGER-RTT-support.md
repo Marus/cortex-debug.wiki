@@ -68,9 +68,10 @@ This is almost identical to our SWO implementation but added some properties for
 | noprompt | boolean | false    | Totally disable any prompt if true |
 | noclear  | boolean | false    | Normally the terminals are cleared on a new session. If this option is set to `true`, then new output is simply appended |
 | logfile  | string  | ""       | The raw data read from the RTT channel is saved to a log file. The `noclear` options also applies to log files |
-| encoding | string  | ""       | Binary and Graph types. Encoding for parsing binary data. "unsigned" (Default), "signed", "Q16.16" and "float" are valid values |
+| encoding | string  | "unsigned" | Binary and Graph types. Encoding for parsing binary data. "unsigned" (Default), "signed", "Q16.16" and "float" are valid values |
+| iencoding | string | "utf8"   | This is the encoding used when data is sent from the terminal to the FW. Valid choices are "utf8", "ascii", "ucs2", "utf16le". It is best to use "utf8" because of its compatibility with 7-bit ascii |
 | scale    | number  | 1.0      | For "binary" and "graph" types. The decoded values are multiplied by this number |
-| inputmode | string | "cooked  | Valid values are "cooked", "raw", "rawecho", "disabled". These names resemble the good old Unix `stty` modes |
+| inputmode | string | "cooked" | Valid values are "cooked", "raw", "rawecho", "disabled". These names resemble the good old Unix `stty` modes |
 |           |        |          | `"cooked"`: The input is handled a line at a time, and bash style line editing is supported. The data is sent to the FW, when Enter/Return key is pressed" |
 |           |        |          | `"raw"`: Zero input processing is done. Keys are sent to the FW as you type. The FW has to do any input processing it wishes to do. Not even backspace will work as expected |
 |           |        |          | `"rawecho"`: Same as `"raw"` except characters are echoed and new-lines are handled |
