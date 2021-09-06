@@ -33,8 +33,8 @@ SWO is only useful if you have one or more decoders. A decoder tells this extens
 | Decoder type | Handling of the data
 | :---         | :---
 | `console`    | Data is interpreted as human-readable text with a given encoding
-|              | ('utf8' is the default). You can find the output in the `OUTPUT`
-|              | tab (use the drop-down to select the SWO output)
+|              | ('utf8' is the default). You can find the output in the `TERMINAL`
+|              | tab.
 | `binary`     | This is similar to `console` but data is interpreted as a binary
 |              | stream like signed, unsigned, float, etc., and the result is displayed
 |              | as hex values. Each line in the output window will contain a 
