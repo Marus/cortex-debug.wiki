@@ -27,24 +27,15 @@ Depending on the gdb-server (OpenOCD, JLink, etc.) the `source` can be different
 | external| `probe` implies a file (windows) and a FIFO on other platforms.
 |         | `file`, `socket` and `serial` also supported with their intended meaning
 
-Cortex-Debug will auto-configure the server as required, but you can provide overrides. With an `exrernal` server, where a server is launched outside of this extension, all configuration has to be done manually (via overrides)
+Cortex-Debug will auto-configure the server as required, but you can provide overrides. With an `external` server, where a server is launched outside of this extension, all configuration has to be done manually (via overrides)
 
-SWO is only useful if you have one or more decoders. A decoder tells this extension how to handle the data stream from SWO. Since SWO supports multiple ports, you can have each port go to a decoder. Following are the decoder types
+SWO is only useful if you have one or more decoders. A decoder tells this extension how to handle the data stream from SWO. Since SWO supports multiple ports, you can have each port go to a decoder. Following decoder types are available:
 | Decoder type | Handling of the data
 | :---         | :---
-| `console`    | Data is interpreted as human-readable text with a given encoding
-|              | ('utf8' is the default). You can find the output in the `TERMINAL`
-|              | tab.
-| `binary`     | This is similar to `console` but data is interpreted as a binary
-|              | stream like signed, unsigned, float, etc., and the result is displayed
-|              | as hex values. Each line in the output window will contain a 
-|              | _timestamp hex-value - decoded-value - scaled-value_
-| `graph`      | This is also interpreted as binary data but is useful for plotting graphs
-|              | Each such decoder has a `graphId` (arbitrary user-defined name) that can
-|              | be later used in a graph. See **[Output Graphing](#graphing)**
-| `advanced`   | This is where you provide a custom JavaScript module to interpret the data
-|              | For each chunk of data received, an event is generated that your module
-|              | can subscribe to. See [source code here](https://github.com/Marus/cortex-debug/blob/eda3058e580f70af9b512d0c2307a97d8d70ecd6/src/frontend/swo/decoders/advanced.ts#L67)
+| `console`    | Data is interpreted as human-readable text with a given encoding ('utf8' is the default). You can find the output in the `TERMINAL` tab.
+| `binary`     | This is similar to `console` but data is interpreted as a binary stream like signed, unsigned, float, etc., and the result is displayed as hex values. Each line in the output window will contain a _timestamp hex-value - decoded-value - scaled-value_
+| `graph`      | This is also interpreted as binary data but is useful for plotting graphs. Each such decoder has a `graphId` (arbitrary user-defined name) that can be later used in a graph. See **[Output Graphing](#graphing)**
+| `advanced`   | This is where you provide a custom JavaScript module to interpret the data. For each chunk of data received, an event is generated that your module can subscribe to. See [source code here](https://github.com/Marus/cortex-debug/blob/eda3058e580f70af9b512d0c2307a97d8d70ecd6/src/frontend/swo/decoders/advanced.ts#L67)
 
 ## ARM basic config
 This example expects [CMSIS](https://github.com/ARM-software/CMSIS_5) usage
