@@ -51,7 +51,7 @@ There is only one proper needed to get started. `enabled`.
 This is almost identical to our SWO implementation but added some properties for allowing bi-directional communication. There are four types of decoders
 1. `console`: As the name implies, a VSCode terminal is used to stream text to and from the FW
 2. `binary`: This also uses the terminal but assumes the data stream is binary format and prints values in hex format. It is still bidirectional. All data is currently assumed to be 4 bytes long, little-endian
-3. `graph`: This is used to create charts and graphs Data is streamed from the RTT channel and routed to a graph/plot generator. All data is currently assumed to be 4 bytes long, little-endian
+3. `graph`: This is used to create charts and graphs. Data is streamed from the RTT channel and routed to a graph/plot generator. All data is currently assumed to be 4 bytes long, little-endian
 4. `advanced`: You supply your own javascript code to handle the data stream
 
 ## Decoder properties
@@ -68,24 +68,24 @@ This is almost identical to our SWO implementation but added some properties for
 | noprompt | boolean | false    | Totally disable any prompt if true |
 | noclear  | boolean | false    | Normally the terminals are cleared on a new session. If this option is set to `true`, then new output is simply appended |
 | logfile  | string  | ""       | The raw data read from the RTT channel is saved to a log file. The `noclear` options also applies to log files |
-| encoding | string  | "unsigned" | Binary and Graph types. Encoding for parsing binary data. "unsigned" (Default), "signed", "Q16.16" and "float" are valid values |
+| encoding | string  | "unsigned" | For "binary" and "graph" types. Encoding for parsing binary data. "unsigned" (Default), "signed", "Q16.16" and "float" are valid values |
 | iencoding | string | "utf8"   | This is the encoding used when data is sent from the terminal to the FW. Valid choices are "utf8", "ascii", "ucs2", "utf16le". It is best to use "utf8" because of its compatibility with 7-bit ascii |
 | scale    | number  | 1.0      | For "binary" and "graph" types. The decoded values are multiplied by this number |
 | inputmode | string | "cooked" | Valid values are "cooked", "raw", "rawecho", "disabled". These names resemble the good old Unix `stty` modes |
-|           |        |          | `"cooked"`: The input is handled a line at a time, and bash style line editing is supported. The data is sent to the FW, when Enter/Return key is pressed" |
+|           |        |          | `"cooked"`: The input is handled a line at a time and bash style line editing is supported. The data is sent to the FW, when Enter/Return key is pressed" |
 |           |        |          | `"raw"`: Zero input processing is done. Keys are sent to the FW as you type. The FW has to do any input processing it wishes to do. Not even backspace will work as expected |
 |           |        |          | `"rawecho"`: Same as `"raw"` except characters are echoed and new-lines are handled |
 |           |        |          | `"disabled"`: All keystrokes are ignored |
-| graphId   | string | ""       | Required when type is "graph". This is the name of the decoder than can be referenced when generating plots/graphs |
+| graphId   | string | ""       | Required when type is "graph". This is the name of the decoder that can be referenced when generating plots/graphs |
 | decoder   | string |          | Required when type = "advanced". Path to a javascript module to implement the decoding functionality |
-| config    | object | {}       | When type = "advanced". arbitrary JSON data that is used by the "advanced" decoder |
+| config    | object | {}       | When type = "advanced". Arbitrary JSON data that is used by the "advanced" decoder |
 | ports     | integer[] | []    | An array of channel numbers that the "advanced" processor handles. Not valid for any other decoder type |
 
 ## Output Graphing {#graphing}
 
-This is identical to the SWO graphing. See https://github.com/Marus/cortex-debug/wiki/SWO-Output#output-graphing-graphing Of particular interest is the `"graphConfig"` that has details on how to produce a plot/graph.
+This is identical to the SWO graphing. See https://github.com/Marus/cortex-debug/wiki/SWO-Output#output-graphing-graphing. Of particular interest is the `"graphConfig"` that has details on how to produce a plot/graph.
 
-While not fully tested, you can have both SWO and RTT graphs in one program and display both. The requirement is that all `graphId` be unique.
+While not fully tested, you can have both SWO and RTT graphs in one program and display both. The requirement is that all `graphId` must be unique.
 
 ## Examples {#examples}
 ### Console decoder example
