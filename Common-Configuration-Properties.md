@@ -1,6 +1,6 @@
 ## Basic Configuration Options
 
-The non complex options are described in the auto generated [debug_attributes.md](../../blob/master/debug_attributes.md).
+The non complex options are described in the auto generated [debug_attributes.md](../blob/master/debug_attributes.md).
 
 ### `cwd`
 
