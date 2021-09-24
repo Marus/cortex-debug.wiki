@@ -11,7 +11,7 @@ Cortex-Debug automates the setup of RTT on the host side, while still allowing c
 * For OpenOCD, you can customize the `polling_interval`, and the search string. The default `polling_interval` is 100ms as of today. 10ms seems more acceptable as a tradeoff between creating bus traffic and not losing/blocking data. If nothing changes in the MCU, then OpenOCD does not do much even if the interval is small.
 * It is perfectly fine to have Cortex-Debug enable RTT but not use any display features. This way you can use external tools (like JLink tools or custom ones)
 * You can plot RTT data just like you could with SWO. The setup in launch.json is identical. [See this comment](https://github.com/Marus/cortex-debug/issues/456#issuecomment-896021784).
-* **Channel sharing:** You can use the same RTT channels in multiple ways. Corte-Debug reads the channel data from OpenOCD/JLink once and distributes to all subscribers (terminals & graphs & logfiles). For instance, you can plot a channel and also look at its binary data in a terminal. Just use two decoders with the same channel (actually called port) number.
+* **Channel sharing:** You can use the same RTT channels in multiple ways. Cortex-Debug reads the channel data from OpenOCD/JLink once and distributes to all subscribers (terminals & graphs & logfiles). For instance, you can plot a channel and also look at its binary data in a terminal. Just use two decoders with the same channel (actually called port) number.
 * Note: JLink GDB Server has a limitation that it only exposes one channel (channel 0). There is another artifact with RTT channels where you may see output from a previous run at the very beginning.
 * Note: This implementation does not support Virtual Terminals that you see in the JLink RTTViewer. All output from Channel '0' goes to the same terminal.
 
@@ -30,11 +30,11 @@ Once installed, you can find the FW and examples in `<install-dir>/Samples/RTT`.
 Channel 0, gets automatically configured but you can initialize the other channels by supplying the memory required. Although very simple, we do recommend studying the firmware and the examples. Also, do not change the data structures or the identifier string as this may cause incompatibilities.
 
 # Get started
-In the classical VSCode way of doing things, you configure everything via the `launch.json` file -- no fancy dialog boxes, etc. While there is much customization, you can get started with very little. See [Examples](https://github.com/Marus/cortex-debug/wiki/SEGGER-RTT-support#examples-examples)
+In the classical VSCode way of doing things, you configure everything via the `launch.json` file -- no fancy dialog boxes, etc. While there is much customization, you can get started with very little. See [Examples](https://github.com/Marus/cortex-debug/wiki/SEGGER-RTT-support#examples-examples).
 
 # Primary properties
 
-There is only one proper needed to get started. `enabled`.
+There is only one property needed to get started: `enabled`.
 
 | Property | Type     | Default | Description        |
 | :------- | :------- | :------ | :----------------- |
