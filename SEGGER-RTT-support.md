@@ -38,13 +38,13 @@ There is only one property needed to get started: `enabled`.
 
 | Property | Type     | Default | Description        |
 | :------- | :------- | :------ | :----------------- |
-| enabled  | boolean  | false   | Global enable/disable for RTT functionality |
-| address  | string   | "auto"  | Start address to search for RTT control block (CB). Use a hex (0x prefix) or decimal number |
-| searchSize | number | 16      | OpenOCD only. Number of bytes to search for the beginning of RTT CB |
-| searchId | string | "SEGGER RTT" | OpenOCD only. the string to search for at the beginning of the RTT CB |
-| polling_interval | number | 0    | 0 means use gdb-server default. Or use a number in milliseconds |
-| decoders | array | N/A    | N/A  | An array of decoders. See Decoders |
-| clearSearch | boolean | false | When true, clears the search-string. Only applicable when address is \"auto\". Potential workaround for OpenOCD users until it is patched |
+| `enabled`  | boolean  | `false`   | Global enable/disable for RTT functionality |
+| `address`  | string   | `"auto"`  | Start address to search for RTT control block (CB). Use a hex (0x prefix) or decimal number |
+| `searchSize` | number | `16`      | OpenOCD only. Number of bytes to search for the beginning of RTT CB |
+| `searchId` | string | `"SEGGER RTT"` | OpenOCD only. the string to search for at the beginning of the RTT CB |
+| `polling_interval` | number | `0`    | 0 means use gdb-server default. Or use a number in milliseconds |
+| `decoders` | array | N/A    | N/A    | An array of decoders. See Decoders |
+| `clearSearch` | boolean | `false` | When true, clears the search-string. Only applicable when address is \"auto\". Potential workaround for OpenOCD users until it is patched |
 
 # Decoders
 
@@ -58,28 +58,28 @@ This is almost identical to our SWO implementation but added some properties for
 
 | Property | Type     | Default | Description        |
 | :------- | :------- | :------ | :----------------- |
-| port  | integer  | 0  | This is the RTT `channel` #. Also called RTT Buffer Index. We use the same nomenclature for both RTT and SWO so it is called `port` |
-| type  | string   | "console" | Default: A bi-directional text input/ouput, shown in a Terminal window |
-|       |          | "binary"  | A bi-directional binary data, decoded text shown in a Terminal window. See also `encoding` |
-|       |          | "graph"    | A unidirectional decoder similar to "binary", but decoded data is used in plotting |
-|       |          | "advanced" | User defined decoder in JavaScript |
-| label | string   | ""         | A label to use for a Terminal Window or a plot. A default one is provided if empty |
-| prompt | string  | ""         | A prompt for "console" and "binary" terminals. A default one is provided if empty |
-| noprompt | boolean | false    | Totally disable any prompt if true |
-| noclear  | boolean | false    | Normally the terminals are cleared on a new session. If this option is set to `true`, then new output is simply appended |
-| logfile  | string  | ""       | The raw data read from the RTT channel is saved to a log file. The `noclear` options also applies to log files |
-| encoding | string  | "unsigned" | For "binary" and "graph" types. Encoding for parsing binary data. "unsigned" (Default), "signed", "Q16.16" and "float" are valid values |
-| iencoding | string | "utf8"   | This is the encoding used when data is sent from the terminal to the FW. Valid choices are "utf8", "ascii", "ucs2", "utf16le". It is best to use "utf8" because of its compatibility with 7-bit ascii |
-| scale    | number  | 1.0      | For "binary" and "graph" types. The decoded values are multiplied by this number |
-| inputmode | string | "cooked" | Valid values are "cooked", "raw", "rawecho", "disabled". These names resemble the good old Unix `stty` modes |
-|           |        |          | `"cooked"`: The input is handled a line at a time and bash style line editing is supported. The data is sent to the FW, when Enter/Return key is pressed" |
-|           |        |          | `"raw"`: Zero input processing is done. Keys are sent to the FW as you type. The FW has to do any input processing it wishes to do. Not even backspace will work as expected |
-|           |        |          | `"rawecho"`: Same as `"raw"` except characters are echoed and new-lines are handled |
-|           |        |          | `"disabled"`: All keystrokes are ignored |
-| graphId   | string | ""       | Required when type is "graph". This is the name of the decoder that can be referenced when generating plots/graphs |
-| decoder   | string |          | Required when type = "advanced". Path to a javascript module to implement the decoding functionality |
-| config    | object | {}       | When type = "advanced". Arbitrary JSON data that is used by the "advanced" decoder |
-| ports     | integer[] | []    | An array of channel numbers that the "advanced" processor handles. Not valid for any other decoder type |
+| `port`  | integer  | `0`  | This is the RTT `channel` #. Also called RTT Buffer Index. We use the same nomenclature for both RTT and SWO so it is called `port` |
+| `type`  | string   | `"console"` | Default: A bi-directional text input/ouput, shown in a Terminal window |
+|         |          | `"binary"`  | A bi-directional binary data, decoded text shown in a Terminal window. See also `encoding` |
+|         |          | `"graph"`    | A unidirectional decoder similar to "binary", but decoded data is used in plotting |
+|         |          | `"advanced"` | User defined decoder in JavaScript |
+| `label` | string   | `""`         | A label to use for a Terminal Window or a plot. A default one is provided if empty |
+| `prompt` | string  | `""`         | A prompt for "console" and "binary" terminals. A default one is provided if empty |
+| `noprompt` | boolean | `false`    | Totally disable any prompt if true |
+| `noclear`  | boolean | `false`    | Normally the terminals are cleared on a new session. If this option is set to `true`, then new output is simply appended |
+| `logfile`  | string  | `""`       | The raw data read from the RTT channel is saved to a log file. The `noclear` options also applies to log files |
+| `encoding` | string  | `"unsigned"` | For `"binary"` and `"graph"` `type`s. Encoding for parsing binary data. `"unsigned"` (Default), `"signed"`, `"Q16.16"` and `"float"` are valid values |
+| `iencoding` | string | `"utf8"`   | This is the encoding used when data is sent from the terminal to the FW. Valid choices are "utf8", "ascii", "ucs2", "utf16le". It is best to use "utf8" because of its compatibility with 7-bit ascii |
+| `scale`     | number  | `1.0`      | For `"binary"` and `"graph"` `type`s. The decoded values are multiplied by this number |
+| `inputmode` | string | `"cooked"` | Valid values are `"cooked"`, `"raw"`, `"rawecho"`, `"disabled"`. These names resemble the good old Unix `stty` modes |
+|             |        |            | `"cooked"`: The input is handled a line at a time and bash style line editing is supported. The data is sent to the FW, when Enter/Return key is pressed" |
+|             |        |            | `"raw"`: Zero input processing is done. Keys are sent to the FW as you type. The FW has to do any input processing it wishes to do. Not even backspace will work as expected |
+|             |        |            | `"rawecho"`: Same as `"raw"` except characters are echoed and new-lines are handled |
+|             |        |            | `"disabled"`: All keystrokes are ignored |
+| `graphId`   | string | `""`       | Required when `type` is `"graph"`. This is the name of the decoder that can be referenced when generating plots/graphs |
+| `decoder`   | string |            | Required when `type` is `"advanced"`. Path to a javascript module to implement the decoding functionality |
+| `config`    | object | `{}`       | When `type` is `"advanced"`. Arbitrary JSON data that is used by the `"advanced"` decoder |
+| `ports`     | integer[] | `[]`    | An array of channel numbers that the `"advanced"` processor handles. Not valid for any other decoder type |
 
 ## Output Graphing {#graphing}
 
