@@ -1,3 +1,4 @@
+Please make sure you are using the correct version of the JLink gdb-server. It should be JLinkGDBServerCL.exe or JLinkGDBServerCLexe (depending on OS) and not the GUI versions.
 ```json
 {
     "version": "0.2.0",
