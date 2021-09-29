@@ -4,7 +4,7 @@ Cortex-Debug is an extension to add debugging capabilities for ARM Cortex-M devi
 
 ### Supported Debug Servers/Probes
 
-* Segger J-Link GDB Server ([https://www.segger.com/](https://www.segger.com/products/debug-probes/j-link/tools/j-link-gdb-server/about-j-link-gdb-server/)) ([https://wiki.segger.com/J-Link_Visual_Studio_Code](https://wiki.segger.com/J-Link_Visual_Studio_Code))
+* Segger J-Link GDB Server ([https://www.segger.com/](https://www.segger.com/products/debug-probes/j-link/tools/j-link-gdb-server/about-j-link-gdb-server/)) ([https://wiki.segger.com/J-Link_Visual_Studio_Code](https://wiki.segger.com/J-Link_Visual_Studio_Code)). Make sure you use the the JLinkGDBServerCL.exe or JLinkGDBServerCLexe and not the GUI versions
 * STMicroelectronic's ST-LINK GDB server supplied as part of the [STM32CubeIDE](https://www.st.com/en/development-tools/stm32cubeide.html) ([https://www.st.com/resource/en/user_manual/dm00613038-stm32cubeide-stlink-gdb-server-stmicroelectronics.pdf](https://www.st.com/resource/en/user_manual/dm00613038-stm32cubeide-stlink-gdb-server-stmicroelectronics.pdf))
 * PE-Micro GDB Server (http://www.pemicro.com)
 * Texane's St-Link Utils (https://github.com/stlink-org/stlink)
