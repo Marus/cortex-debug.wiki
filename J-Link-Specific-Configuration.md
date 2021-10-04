@@ -12,6 +12,9 @@ Please make sure you are using the correct version of the JLink gdb-server. It s
             "name": "Debug (J-Link)",
             "device": "STM32F103RB",
             "interface": "swd",
+            "serverArgs": [
+                "-gui"
+            ],
             "ipAddress": null,
             "serialNumber": null,
         }
@@ -37,3 +40,9 @@ If you have multiple J-Link probes connected via USB then you can supply the ser
 ### `interface`
 
 Select the debug connection type to your microcontroller. This can be either `"swd"` (the default) or `"jtag"`.
+
+### `serverArgs`
+
+Optionally specify a list of [command line arguments to send to the J-Link GDB Server](https://wiki.segger.com/J-Link_GDB_Server#Command_line_options).
+
+Note, in some cases, Cortex Debug overrides the JLinkGDBServer defaults. For example, as of [V0.4.4](https://github.com/Marus/cortex-debug/blob/master/CHANGELOG.md#v044), the default is `-nogui`, which suppresses the JLinkGDBServer graphical progress bar at launch.
