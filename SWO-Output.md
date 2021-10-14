@@ -61,7 +61,7 @@ ITM_SendChar(character);
 # Output Graphing {#graphing}
 
 ## Example of a time series graph with two lines
-`"graphConfig"` can be used alongside with `"swoConfig"` or with `"rttConfig"`. It may also work with a combination of the two as long as the `graphId`s are unique.
+`"graphConfig"` can be used alongside with `"swoConfig"` or with `"rttConfig"`. It may also work with a combination of the two as long as the `graphId`s are unique. See also https://github.com/Marus/cortex-debug/wiki/SEGGER-RTT-support
 
 ### VSCode Cortex Debug configuration
 ```json
