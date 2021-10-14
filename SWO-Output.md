@@ -61,6 +61,7 @@ ITM_SendChar(character);
 # Output Graphing {#graphing}
 
 ## Example of a time series graph with two lines
+`"graphConfig"` can be used alongside with `"swoConfig"` or with `"rttConfig"`. It may also work with a combination of the two as long as the `graphId`s are unique.
 
 ### VSCode Cortex Debug configuration
 ```json
