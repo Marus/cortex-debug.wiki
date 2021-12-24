@@ -1,6 +1,6 @@
 # Multi-core debugging
 
-WORK IN PROGRESS -- We are currently updating VSCode to add better multi-core debugging which includes handling multiple debug sessions in one instance of VSCode. Multiple sessions can be independent of multi-core but from a look and feel the feel similar. Multiple sessions can be used using a [Launch Group or Compound Launch](https://code.visualstudio.com/docs/editor/debugging#_compound-launch-configurations) and they can work. There are a couple of issues with debugging the type of targets we deal with
+WORK IN PROGRESS -- We are currently updating VSCode to add better multi-core debugging which requires handling multiple debug sessions in one instance of VSCode. Multiple sessions can be independent of multi-core but from a look and feel the feel similar. Multiple sessions can be used using a [Launch Group or Compound Launch](https://code.visualstudio.com/docs/editor/debugging#_compound-launch-configurations) and they can work. There are a couple of issues with debugging the type of targets we deal with
 * All launches are done near simultaneously. Usually, there is a dependency but no dependency can be enforced (not easily anyway)
 * Information may need to be passed between instances about TCP ports to connect to, etc.
 * Synchronized Restart/Reset cannot be done
@@ -31,39 +31,44 @@ Configurations are organized as a tree with the `primary` configuration at the r
 | Name         | Type     | Description
 |:------       |:------   |:------
 | enabled      | boolean  | At the top level, disables all chained configurations. You can enable at the top level but disable it for a chained launch individually
-| waitOnEvent  | enum     | ["postStart", "postInit" (default)]. "postStart" means launch the configuration after the gdb-server has started and is ready for gdb connections. "portInit" means wait until all initialization commands have been completed -- generally, this also includes programming the device for one or more cores. "postInit" is a better option in most cases. With "postInit", (normally) the firmware is at the reset-handler and before even a single instruction is executed unless something is done in the `"pre...", "override...", "post..."` properties by your configuration. Note that "postInit" happens before `"postStartSession"` commands. "waitOnEvent" can be different for launches.
-| name          | string   | Exact name of the launch configuration. See `folder` below.
-| folder        | string   | Default: "". If not specified or an empty string, it means the current folder but it can be another folder in the workspace. You can either use the full-path name or the simple base-name of the folder as it appears in the .code-workspace file. Case matters.
-| delayMs       | number   | Number of milliseconds to wait to launch this configuration. There is naturally a 5-millisecond delay between launches but you can add to that. The delays are additive in the chain.
-| detached      | boolean  | If 'true' means that the chained launch configuration will have its own server and not shared with the parent. This is typical for 'JLink' gdbservers. For servers like OpenOCD, pyOCD, STLink-GdbServer, this should be false especially for multi-core devices. Unless specified, this is automatically done for you.
+| waitOnEvent  | enum     | ["postInit" (default), "postStart"]. "postStart" means launch the configuration after the gdb-server has started and is ready for gdb connections. "portInit" means wait until all initialization commands have been completed -- generally, this also includes programming the device for one or more cores. "postInit" is a better option in most cases. With "postInit", (normally) the firmware is at the reset-handler and before even a single instruction is executed unless something is done in the `"pre...", "override...", "post..."` properties by your configuration. Note that "postInit" happens before `"postStartSession"` commands. "waitOnEvent" can be different for launches.
+| name           | string   | Exact name of the launch configuration. See `folder` below.
+| folder         | string   | Default: "". If not specified or an empty string, it means the current folder but it can be another folder in the workspace. You can either use the full-path name or the simple base-name of the folder as it appears in the .code-workspace file. Case matters.
+| delayMs        | number   | Number of milliseconds to wait to launch this configuration. There is naturally a 5-millisecond delay between launches but you can add to that. The delays are additive in the chain.
+| detached       | boolean  | If 'true' means that the chained launch configuration will have its own server and not shared with the parent. This is typical for 'JLink' gdbservers. For servers like OpenOCD, pyOCD, STLink-GdbServer, this should be false especially for multi-core devices. Unless specified, this is automatically done for you.
 | lifeCycleShared | boolean | See [Life cycle management](#lifecyle) section below.
-| launches       | array    | Array of launch objects where each launch object describes a chained launch. Applies to top-level only. 
+| launches        | array    | Array of launch objects where each launch object describes a chained launch. Applies to top-level only. 
 
 ## Life cycle management {#lifecycle}
-This affects actions like `Restart`, `Reset`, `Stop` and `Disconnect`. While we decide what to do as we don't yet know what is even possible in VSCode, you can submit your suggestions at https://github.com/Marus/cortex-debug/issues/547
+This affects actions like `Restart`, `Reset`, `Stop`, and `Disconnect`. While we decide what to do as we don't yet know what is even possible in VSCode, you can submit your suggestions at https://github.com/Marus/cortex-debug/issues/547
 
-This is a difficult topic We are not sure there ONE right way of doing this. Each item in the group can have its own setting for `lifeCycleShared`.
+ALl chained launch configurations are maintained as a tree that represents who launched what. This can be visualized in the `Stack` window.
+
+Note: This is a difficult topic We are not sure there is ONE right way of doing this. So, each node in the tree can have its own setting for `lifeCycleShared`. Even when certain nodes are detached, there is still only one root internally which is the primary launch configuration. Hopefully, what we got works for your situation.
 
 ### "lifeCycleShared": false
 
-When `lifeCycleShared` is false, each item in the launch tree is independently controlled. There are still things can affect the entire tree. When you `Stop` or `Disconnect` the (primary) configuration that launched the server, the server is killed (by us). So, if there are any children still alive, they will die as well (eventually) as they will lose their connection to the HW. Normally, it is okay to `Stop` or `Detach` a dependent configuration and the others will keep running.
+When `lifeCycleShared` is false, each item in the launch tree is independently controlled. There are still things that can affect the entire launch tree. When you `Stop` or `Disconnect` the (primary) configuration that launched the server, the server is killed (by us). So, if there are any children still alive, they will die as well (eventually) as they will lose their connection to the HW. Normally, it is okay to `Stop` or `Detach` a dependent configuration and the others will keep running.
 
 ### "lifeCycleShared": true
 
-All such commands are directed to the root of the tree and then disseminated to each of the participating children in a top-down fashion. For `Reset` and `Restart` you must have proper customizations in your launch.json to make them do the right/expected thing. The defaults may not work.
+This is mostly managed by VSCode itself. Please remember that VSCode controls what happens when VSCode native buttons, commands, and keyboard shortcuts are invoked. When this is true, such global commands are directed to the root of the tree by VSCode automatically and then disseminated to each of the participating children in a top-down fashion. For `Reset` and `Restart` you must have proper customizations in your launch.json to make them do the right/expected thing. The defaults may not work.
 
 ### Pause/Resume/Breakpoints/Watchpoints
 
 These are NOT considered global events/actions. You can use the `Cross Trigger Interface/Matrix` (CTI/CTM) to configure a synchronized halt. 
 
 ## Windows management
-* **Variables**, **Watch** and **Stack** windows should work normally and as expected. In the **Stack** Window though there will be one top-level item per configuration. THe child configurations will be nested from its parent. We are still experimenting with this and not sure what is possible with VSCode yet. This is something we have minimal control over.
+* **Variables**, **Watch**, and **Stack** windows should work normally and as expected. In the **Stack** Window though there will be one top-level item per configuration. The child configurations will be nested from its parent. We are still experimenting with this and are not sure what is possible with VSCode yet. This is something we have minimal control over.
 * **DebugConsole**: There will be one "Debug Console" for each session. In the "Debug Console", there is a drop-down list of sessions.
 
-* **gdb-server**: There will one tab per gdb-server launched in the chain. This is also true for multi-session cases where each session that launched a gdb-server has a console. We cannot have one tab per child when the server is shared. This affects things like semi-hosting which can be confusing in a multi-core environment
+* **gdb-server**: There will be one tab per gdb-server launched in the chain. This is also true for multi-session cases where each session that launched a gdb-server has a console. We cannot have one tab per child when the server is shared. This affects things like semi-hosting which can be confusing in a multi-core environment
 
 * **Registers**: You can only see the registers from the last breakpoint or pause. We know this is wrong and Registers should be shown on a per-thread-per-process basis.
 
-* **Perihperals**: There will only be one Peripheral Window. It is possible to add multiple SVD files (one for each session) in a tree. We have not decided on an implementation yet. In most cases, users will have only one SVD file for the entire device and this will continue to work.
+* **Peripherals**: There will only be one Peripheral Window. It is possible to add multiple SVD files (one for each session) in a tree. We have not decided on implementation yet. In most cases, users will have only one SVD file for the entire device and this will continue to work.
 
 * **RTT & SWO **: It is unclear how this will work. RTT should work normally with both OpenOCD and JLink. Technically, so will SWO. Please try to keep SWO usage to one configuration (doesn't have to be the `primary` root configuration)
+
+## Other notes
+While some gdb-servers are shared and others are separate, we have chosen a design to use separate GDB instances for each session. While it may be possible to use one GDB instance to debug multiple targets, it is confusing and hard to manage. This design aspect is unlikely to change.
