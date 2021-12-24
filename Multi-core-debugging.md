@@ -43,6 +43,7 @@ Configurations are organized as a tree with the `primary` configuration at the r
 This affects actions like `Restart`, `Reset`, `Stop` and `Disconnect`. While we decide what to do, you can submit your suggestions at https://github.com/Marus/cortex-debug/issues/547
 
 ## Windows management
+* **Variables**, **Watch** and **Stack** windows should work normally and as expected. In the **Stack** Window though there will be one top-level item per configuration. THe child configurations will be nested from its parent. We are still experimenting with this and not sure what is possible with VSCode yet. This is something we have minimal control over.
 * **DebugConsole**: There will be one "Debug Console" for each session. In the "Debug Console", there is a drop-down list of sessions.
 
 * **gdb-server**: There will one tab per gdb-server launched in the chain. This is also true for multi-session cases where each session that launched a gdb-server has a console. We cannot have one tab per child when the server is shared. This affects things like semi-hosting which can be confusing in a multi-core environment
