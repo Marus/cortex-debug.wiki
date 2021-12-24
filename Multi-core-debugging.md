@@ -27,5 +27,17 @@ Most of the properties are available at the top level and for each launch. When 
 
 Configurations are organized as a tree with the `primary` configuration at the root. They are typically related in some way. The child launches do not even have to be `cortex-debug` configurations. Thay can be any valid configuration specified in `launch.json`
 
+## Configuration properties
+| Name         | Type     | Description
+|:------       |:------   |:------
+| enabled      | boolean  | At the top level, disables all chained configurations. You can enable at the top level but disable it for a chained launch individually
+| waitOnEvent  | enum     | "postStart" | "postInit" (Default). "postStart" means launch the configuration after the gdb-server has started and is ready for connections. "portInit" means wait until all initialization commands have been completed -- generally, this also includes programming the device for one or more cores. "postInit" is a better option in most cases. With "postInit", (normally) the firmware is at the reset-handler and before even a single instruction is executed unless something is done in the `"pre...", "override...", "post..."` properties by your configuration. Note that "postInit" happens before `"postStartSession"` commands. "waitOnEvent" can be different for launches.
+| name          | string   | Exact name of the launch configuration. See `folder` below.
+| folder        | string   | Default: "". If not specified or an empty string, it means the current folder but it can be another folder in the workspace. You can either use the full-path name or the simple base-name of the folder as it appears in the .code-workspace file. Case matters.
+| delayMs       | number   | Number of milliseconds to wait to launch this configuration. There is naturally a 5-millisecond delay between launches but you can add to that. The delays are additive in the chain.
+| detached      | boolean  | If 'true' means that the chained launch configuration will have its own server and not shared with the parent. This is typical for 'JLink' gdbservers. For servers like OpenOCD, pyOCD, STLink-GdbServer, this should be false especially for multi-core devices. Unless specified, this is automatically done for you.
+| lifeCycleShared | boolean | See #Life cycle management section below
+| launches       | array    | Array of launch objects where each launch object describes a chained launch. Applies to top-level only. 
+
 ## Life cycle management
 This affects actions like `Restart`, `Reset`, `Stop` and `Disconnect`. While we decide what to do, you can submit your suggestions at https://github.com/Marus/cortex-debug/issues/547
