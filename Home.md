@@ -11,6 +11,7 @@ Cortex-Debug is an extension to add debugging capabilities for ARM Cortex-M devi
 * Black Magic Probe Embedded GDB server (https://github.com/blacksphere/blackmagic/wiki)
 * PyOCD (https://github.com/mbedmicro/pyOCD)
 * OpenOCD (Note: Please use the latest version, 0.11.0 when writing this, [prebuilt binaries for windows](https://github.com/ntfreak/openocd/releases/tag/v0.11.0))
+  * Many vendors (ST, Cypress/Infineon) ship their own modified versions of OpenOCD. You must use their version to be fully compatible with their devices
 * QEMU Emulated Environment
 
 ### Publications with configuration examples you may find useful
