@@ -36,11 +36,25 @@ Configurations are organized as a tree with the `primary` configuration at the r
 | folder        | string   | Default: "". If not specified or an empty string, it means the current folder but it can be another folder in the workspace. You can either use the full-path name or the simple base-name of the folder as it appears in the .code-workspace file. Case matters.
 | delayMs       | number   | Number of milliseconds to wait to launch this configuration. There is naturally a 5-millisecond delay between launches but you can add to that. The delays are additive in the chain.
 | detached      | boolean  | If 'true' means that the chained launch configuration will have its own server and not shared with the parent. This is typical for 'JLink' gdbservers. For servers like OpenOCD, pyOCD, STLink-GdbServer, this should be false especially for multi-core devices. Unless specified, this is automatically done for you.
-| lifeCycleShared | boolean | See #Life cycle management section below
+| lifeCycleShared | boolean | See [Life cycle management](#lifecyle) section below.
 | launches       | array    | Array of launch objects where each launch object describes a chained launch. Applies to top-level only. 
 
-## Life cycle management
-This affects actions like `Restart`, `Reset`, `Stop` and `Disconnect`. While we decide what to do, you can submit your suggestions at https://github.com/Marus/cortex-debug/issues/547
+## Life cycle management {#lifecycle}
+This affects actions like `Restart`, `Reset`, `Stop` and `Disconnect`. While we decide what to do as we don't yet know what is even possible in VSCode, you can submit your suggestions at https://github.com/Marus/cortex-debug/issues/547
+
+This is a difficult topic We are not sure there ONE right way of doing this. Each item in the group can have its own setting for `lifeCycleShared`.
+
+### "lifeCycleShared": false
+
+When `lifeCycleShared` is false, each item in the launch tree is independently controlled. There are still things can affect the entire tree. When you `Stop` or `Disconnect` the (primary) configuration that launched the server, the server is killed (by us). So, if there are any children still alive, they will die as well (eventually) as they will lose their connection to the HW. Normally, it is okay to `Stop` or `Detach` a dependent configuration and the others will keep running.
+
+### "lifeCycleShared": true
+
+All such commands are directed to the root of the tree and then disseminated to each of the participating children in a top-down fashion. For `Reset` and `Restart` you must have proper customizations in your launch.json to make them do the right/expected thing. The defaults may not work.
+
+### Pause/Resume/Breakpoints/Watchpoints
+
+These are NOT considered global events/actions. You can use the `Cross Trigger Interface/Matrix` (CTI/CTM) to configure a synchronized halt. 
 
 ## Windows management
 * **Variables**, **Watch** and **Stack** windows should work normally and as expected. In the **Stack** Window though there will be one top-level item per configuration. THe child configurations will be nested from its parent. We are still experimenting with this and not sure what is possible with VSCode yet. This is something we have minimal control over.
