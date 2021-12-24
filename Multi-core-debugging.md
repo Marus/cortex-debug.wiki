@@ -31,7 +31,7 @@ Configurations are organized as a tree with the `primary` configuration at the r
 | Name         | Type     | Description
 |:------       |:------   |:------
 | enabled      | boolean  | At the top level, disables all chained configurations. You can enable at the top level but disable it for a chained launch individually
-| waitOnEvent  | enum     | "postStart" | "postInit" (Default). "postStart" means launch the configuration after the gdb-server has started and is ready for connections. "portInit" means wait until all initialization commands have been completed -- generally, this also includes programming the device for one or more cores. "postInit" is a better option in most cases. With "postInit", (normally) the firmware is at the reset-handler and before even a single instruction is executed unless something is done in the `"pre...", "override...", "post..."` properties by your configuration. Note that "postInit" happens before `"postStartSession"` commands. "waitOnEvent" can be different for launches.
+| waitOnEvent  | enum     | ["postStart", "postInit" (default)]. "postStart" means launch the configuration after the gdb-server has started and is ready for gdb connections. "portInit" means wait until all initialization commands have been completed -- generally, this also includes programming the device for one or more cores. "postInit" is a better option in most cases. With "postInit", (normally) the firmware is at the reset-handler and before even a single instruction is executed unless something is done in the `"pre...", "override...", "post..."` properties by your configuration. Note that "postInit" happens before `"postStartSession"` commands. "waitOnEvent" can be different for launches.
 | name          | string   | Exact name of the launch configuration. See `folder` below.
 | folder        | string   | Default: "". If not specified or an empty string, it means the current folder but it can be another folder in the workspace. You can either use the full-path name or the simple base-name of the folder as it appears in the .code-workspace file. Case matters.
 | delayMs       | number   | Number of milliseconds to wait to launch this configuration. There is naturally a 5-millisecond delay between launches but you can add to that. The delays are additive in the chain.
@@ -41,3 +41,14 @@ Configurations are organized as a tree with the `primary` configuration at the r
 
 ## Life cycle management
 This affects actions like `Restart`, `Reset`, `Stop` and `Disconnect`. While we decide what to do, you can submit your suggestions at https://github.com/Marus/cortex-debug/issues/547
+
+## Windows management
+* **DebugConsole**: There will be one "Debug Console" for each session. In the "Debug Console", there is a drop-down list of sessions.
+
+* **gdb-server**: There will one tab per gdb-server launched in the chain. This is also true for multi-session cases where each session that launched a gdb-server has a console. We cannot have one tab per child when the server is shared. This affects things like semi-hosting which can be confusing in a multi-core environment
+
+* **Registers**: You can only see the registers from the last breakpoint or pause. We know this is wrong and Registers should be shown on a per-thread-per-process basis.
+
+* **Perihperals**: There will only be one Peripheral Window. It is possible to add multiple SVD files (one for each session) in a tree. We have not decided on an implementation yet. In most cases, users will have only one SVD file for the entire device and this will continue to work.
+
+* **RTT & SWO **: It is unclear how this will work. RTT should work normally with both OpenOCD and JLink. Technically, so will SWO. Please try to keep SWO usage to one configuration (doesn't have to be the `primary` root configuration)
