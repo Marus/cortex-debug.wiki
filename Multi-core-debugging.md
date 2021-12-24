@@ -1,7 +1,7 @@
 # Multi-core debugging
 
 WORK IN PROGRESS -- We are currently updating VSCode to add better multi-core debugging which includes handling multiple debug sessions in one instance of VSCode. Multiple sessions can be independent of multi-core but from a look and feel the feel similar. Multiple sessions can be used using a [Launch Group or Compound Launch](https://code.visualstudio.com/docs/editor/debugging#_compound-launch-configurations) and they can work. There are a couple of issues with debugging the type of targets we deal with
-* All launches are done near simultaneously. Usually, there is a dependency and no dependency can be enforced (not easily anyway)
+* All launches are done near simultaneously. Usually, there is a dependency but no dependency can be enforced (not easily anyway)
 * Information may need to be passed between instances about TCP ports to connect to, etc.
 * Synchronized Restart/Reset cannot be done
 
