@@ -44,11 +44,11 @@ This affects actions like `Restart`, `Reset`, `Stop`, and `Disconnect`. While we
 
 ALl chained launch configurations are maintained as a tree that represents who launched what. This can be visualized in the `Stack` window.
 
-Note: This is a difficult topic We are not sure there is ONE right way of doing this. So, each node in the tree can have its own setting for `lifecycleManagedByParent`. Even when certain nodes are detached, there is still only one root internally which is the primary launch configuration. Hopefully, what we got works for your situation.
+Note: This is a difficult topic. We are not sure there is ONE right way of doing this. So, each node in the tree can have its own setting for `lifecycleManagedByParent`. Even when certain nodes are detached, there is still only one root internally which is the primary launch configuration. Hopefully, what we got works for your situation.
 
 ### "lifecycleManagedByParent": false
 
-When `lifecycleManagedByParent` is false, each item in the launch tree is independently controlled. There are still things that can affect the entire launch tree. When you `Stop` or `Disconnect` the (primary) configuration that launched the server, the server is killed (by us). So, if there are any children still alive, they will die as well (eventually) as they will lose their connection to the HW. Normally, it is okay to `Stop` or `Detach` a dependent configuration and the others will keep running.
+When `lifecycleManagedByParent` is false, each item in the launch tree is independently controlled. There are still things that can affect the entire launch tree. When you `Stop` or `Disconnect` the (primary) configuration that launched the server, the server is killed (by us). So, if there are any children still alive, they will die as well (eventually) as they will lose their connection to the HW. Normally, it is okay to `Stop` or `Disconnect` a dependent configuration and the others will keep running.
 
 ### "lifecycleManagedByParent": true
 
@@ -58,9 +58,9 @@ This is mostly managed by VSCode itself. Please remember that VSCode controls wh
 
 There are two terms of importance:
 * `Stop`: For native programs, this means killing the program. For us, it means to terminate the debug session, leave the target in an arbitrary state (depends on your gdb-server), generally halted.
-* `Disconnect`: It means to leave the program running. Not every gdb-server does this right. They may do the same thing as `Stop` or worse. Note that in the non-Windows/gdb world, this is called `Detach`. It is the opposite of `attach`.
+* `Disconnect`: It means to leave the program running. Not every gdb-server does this right. They may do the same thing as `Stop` or worse. Note that in the gdb world, this is called `Detach`. It is the opposite of `attach`.
 
-Usually, there is not a problem with terminating a child (leaf) session where the child either disconnects or stops it is all good. But when a parent is asked to end a session, the parent (root) has to send a request to all its lifecycle-dependent children to terminate. Children are independent of each other running in different processes and VSCode coordinates some of that. The only API we have is to also ask the child to terminate but API cannot specify which method (`Stop` or `Disconnect`). This may change in the future as we will make that request with Microsoft. Note to self: But the question is what do we want?
+Usually, there is not a problem with terminating a child (leaf) session where the child either disconnects or stops it is all good. But when a parent is asked to end a session, the parent (root) has to send a request to all its lifecycle-dependent children to terminate. Children are independent of each other running in different processes and VSCode coordinates some of that. The only API we have is to also ask the child to terminate but the API cannot specify which method (`Stop` or `Disconnect`). This may change in the future as we will make that request with Microsoft. Note to self: But the question is what do we want?
 
 ### Pause/Resume/Breakpoints/Watchpoints
 
