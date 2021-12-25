@@ -20,20 +20,3 @@ Cortex-Debug is an extension to add debugging capabilities for ARM Cortex-M devi
 * [Cortex-debug debugger introduction](https://blog.csdn.net/qq_40833810/article/details/106713462)
 * [A Deep Dive into ARM Cortex-M Debug Interfaces](https://interrupt.memfault.com/blog/a-deep-dive-into-arm-cortex-m-debug-interfaces)
 * [How to use VSCode to build a SIG MESH development environment](https://www.programmersought.com/article/45004258269/)
-### How to build current OpenOCD version on Windows?
-It is actually quite simple.
-1. Download and install **MSYS2**, strictly follow all step-by-step package install instructions from https://www.msys2.org
-1. Run **MSYS2 MSYS** app and:
-    * install LIBUSB package: `pacman -S mingw-w64-x86_64-libusb`
-    * install Git package: `pacman -S git`
-1. Run **MSYS2 MinGW 64-bit** app and execute:
-    * `git ls-remote --tags git://git.code.sf.net/p/openocd/code`  
-    to find the latest (pre)released OpenOCD version
-    * `git clone --depth 1 --branch v0.11.0 git://git.code.sf.net/p/openocd/code`  
-    replace `v0.11.0`  with the version you would like to build,  
-    omit the `--branch <tag>` part to get daily build version
-    * `cd code`
-    * `./bootstrap`
-    * `contrib/cross-build.sh`
-1. Build output can be found in the **code/-root/usr** directory.
-1. Download libusb from https://libusb.info, from the archive file copy **MinGW64\dll\libusb-1.0.dll** to the folder containing just built **openocd.exe**
