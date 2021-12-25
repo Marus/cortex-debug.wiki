@@ -54,6 +54,14 @@ When `lifecycleManagedByParent` is false, each item in the launch tree is indepe
 
 This is mostly managed by VSCode itself. Please remember that VSCode controls what happens when VSCode native buttons, commands, and keyboard shortcuts are invoked. When this is true, such global commands are directed to the root of the tree by VSCode automatically and then disseminated to each of the participating children in a top-down fashion. For `Reset` and `Restart` you must have proper customizations in your launch.json to make them do the right/expected thing. The defaults may not work.
 
+#### Terminating a session
+
+There are two terms of importance:
+* `Stop`: For native programs, this means killing the program. For us, it means to terminate the debug session, leave the target in an arbitrary state (depends on your gdb-server), generally halted.
+* `Disconnect`: It means to leave the program running. Not every gdb-server does this right. They may do the same thing as `Stop` or worse. Note that in the non-Windows/gdb world, this is called `Detach`. It is the opposite of `attach`.
+
+Usually, there is not a problem with terminating a child (leaf) session where the child either disconnects or stops it is all good. But when a parent is asked to end a session, the parent (root) has to send a request to all its lifecycle-dependent children to terminate. Children are independent of each other running in different processes and VSCode coordinates some of that. The only API we have is to also ask the child to terminate but API cannot specify which method (`Stop` or `Disconnect`). This may change in the future as we will make that request with Microsoft. Note to self: But the question is what do we want?
+
 ### Pause/Resume/Breakpoints/Watchpoints
 
 These are NOT considered global events/actions. You can use the `Cross Trigger Interface/Matrix` (CTI/CTM) to configure a synchronized halt. 
