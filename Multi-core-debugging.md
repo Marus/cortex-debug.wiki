@@ -70,13 +70,13 @@ These are NOT considered global events/actions. You can use the `Cross Trigger I
 * **Variables**, **Watch**, and **Stack** windows should work normally and as expected. In the **Stack** Window though there will be one top-level item per configuration. The child configurations will be nested from its parent. We are still experimenting with this and are not sure what is possible with VSCode yet. This is something we have minimal control over.
 * **DebugConsole**: There will be one "Debug Console" for each session. In the "Debug Console", there is a drop-down list of sessions.
 
-* **gdb-server**: There will be one tab per gdb-server launched in the chain. This is also true for multi-session cases where each session that launched a gdb-server has a console. We cannot have one tab per child when the server is shared. This affects things like semi-hosting which can be confusing in a multi-core environment
+* **gdb-server**: There will be one tab per gdb-server launched in the chain. This is also true for multi-session cases where each session that launched a gdb-server has a console. We will not have one tab per child when the server is shared. This affects things like semi-hosting which can be confusing in a multi-core environment. Additional gdb-servers will be named `gdb-server-#` where # is a number. We try to preserve the output from old sessions and re-use the tabs from the old sessions.
 
-* **Registers**: You can only see the registers from the last breakpoint or pause. We know this is wrong and Registers should be shown on a per-thread-per-process basis.
+* **Registers**: All the sessions are presented in the Registers window in a Tree view. You can only see the registers from the last breakpoint or pause for a given session.
 
-* **Peripherals**: There will only be one Peripheral Window. It is possible to add multiple SVD files (one for each session) in a tree. We have not decided on implementation yet. In most cases, users will have only one SVD file for the entire device and this will continue to work.
+* **Peripherals**: Each launch configuration can have an (optional) SVD file provided and the will all show up in the Peripheral Panel. Normally, in multi-core debug scenarios, you should have just one SVD file for all the sessions but this design allows even debugging different processors (from different vendors) all at the same time. We do not check to see if the SVD files you have provided are duplicates. Note that no updates occur if the Peripheral Tree is collapsed, but it does slow down the startup because SVD files are generally large. You may not see a visible slowdown as SVD files are read in a way that does not affect significantly the main debugging process.
 
-* **RTT & SWO **: It is unclear how this will work. RTT should work normally with both OpenOCD and JLink. Technically, so will SWO. Please try to keep SWO usage to one configuration (doesn't have to be the `primary` root configuration)
+* **RTT & SWO**: It is unclear how this will work. RTT should work normally with both OpenOCD and JLink. Technically, so will SWO. Please try to keep SWO usage to one configuration (doesn't have to be the `primary` root configuration)
 
 ## Other notes
 While some gdb-servers are shared and others are separate, we have chosen a design to use separate GDB instances for each session. While it may be possible to use one GDB instance to debug multiple targets, it is confusing and hard to manage. This design aspect is unlikely to change.
