@@ -23,11 +23,14 @@ We will address some of these issues using `Chained Configurations`. The theory 
         ]
     }
 ```
-Most of the properties are available at the top level and for each launch. When specified at the top level, they are inherited by all the launches and each launch item can override the group. There is nothing stops a child configuration from having its own chained configurations. Hence the term `chained`.
+Most of the properties are available at the top level and for each launch. When specified at the top level, they are inherited by all the launches and each launch item can override the group. There is nothing that stops a child configuration from having its own chained configurations. Hence the term `chained`.
+
+*One of the design goals is to have each launch configuration be independent of each other as much as possible. You should be able to use any chained configuration in a standalone scenario. As such, certain items may collide when present in a chained situation. Multiple SWO/RTT configurations SVD file specification is another instance. Typically, there should be only one configuration taking this responsibility. We may have a facility to handle this in later revisions*
 
 Configurations are organized as a tree with the `primary` configuration at the root. They are typically related in some way. The child launches do not even have to be `cortex-debug` configurations. Thay can be any valid configuration specified in `launch.json`
 
 ## Configuration properties
+Please use InelliSense that is built into VSCode as an aid when typing. Following are the properties relevant to chained configurations.
 | Name         | Type     | Description
 |:------       |:------   |:------
 | enabled      | boolean  | At the top level, disables all chained configurations. You can enable at the top level but disable it for a chained launch individually
