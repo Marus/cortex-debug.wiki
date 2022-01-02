@@ -37,10 +37,22 @@ SWO is only useful if you have one or more decoders. A decoder tells this extens
 | `graph`      | This is also interpreted as binary data but is useful for plotting graphs. Each such decoder has a `graphId` (arbitrary user-defined name) that can be later used in a graph. See **[Output Graphing](#graphing)**
 | `advanced`   | This is where you provide a custom JavaScript module to interpret the data. For each chunk of data received, an event is generated that your module can subscribe to. See [source code here](https://github.com/Marus/cortex-debug/blob/eda3058e580f70af9b512d0c2307a97d8d70ecd6/src/frontend/swo/decoders/advanced.ts#L67)
 
+## SWO configuration
+There are two aspects to getting SWO working
+1. GDB setup. Setup the ARM CoreSight components by writing to the appropriate registers. Cortex-Debug will attempt to do this. But it may not succeed.
+   * Cortex-Debug does not know anything about your specific to initialize the clocks and IOs. You can do this externally by writing to the appropriate registers or from within your firmware
+   * The ARM trace components (TPIU, DWT, ITM) for your device may not use the default base addresses. This will cause the  gdb scripts to not do the right thing. You can override the default scripts with your own as long as the name of the GDB macro (SWO_Init) is the same. You can add any device-specific settings here as well. You can find this script at https://github.com/Marus/cortex-debug/blob/master/support/gdb-swo.init. You can make a copy and use it like this
+```JSON
+        "preLaunchCommands": [
+            "source ${workspaceFolder}/mygdbscript.txt"
+        ]
+```
+2. GDB-server setup: OpenOCD requires a bit of configuration. Because each vendor provides the OpenOCD set up a little bit differently, the default script we run may also fail. This occurs before we do any GDB setup. If you need to customize this, you can make a copy of the file/function https://github.com/Marus/cortex-debug/blob/master/support/openocd-helpers.tcl and add it as the first item in the `configFiles` property. Note that this file only defines functions and does not call them. Cortex-Debug will call the `CDSWOConfigure` TCL function with the appropriate parameters at the appropriate time.
+
 ## ARM basic config
 This example expects [CMSIS](https://github.com/ARM-software/CMSIS_5) usage
 
-Init 
+Init (ST specific, Obsolete?)
 ```c
 /* Select the SWO interface */
 DBGMCU->CR &= DBGMCU_CR_TRACE_MODE_Msk;
@@ -48,6 +60,7 @@ DBGMCU->CR &= DBGMCU_CR_TRACE_MODE_Msk;
 /* Enable the TRACE interface */
 DBGMCU->CR |= DBGMCU_CR_TRACE_IOEN;
 ```
+Above is not needed if the gdb-script is initializing the SWO registers. You can also look at a C implementation at https://github.com/Marus/cortex-debug/blob/master/support/swo-init.c and not use the GDB script.
 
 Send character
 ```c
