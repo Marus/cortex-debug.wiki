@@ -46,6 +46,8 @@ Please use InelliSense that is built into VSCode as an aid when typing. Followin
 | lifecycleManagedByParent | boolean | See [Life cycle management](#lifecyle) section below.
 | launches        | array    | Array of launch objects where each launch object describes a chained launch. Applies to top-level only. 
 
+The properties `folder` and `name` are critical to launching another session. The folder should point to a directory to a directory where there is a `<folder>/.vscode/launch.json` file which contains a configuration `name`. Leaving `folder` empty means using the current launch.json file. There is no error checking possible until run-time.
+
 ## Life cycle management {#lifecycle}
 This affects actions like `Restart`, `Reset`, `Stop`, and `Disconnect`.
 
