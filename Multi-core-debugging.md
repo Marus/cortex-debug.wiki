@@ -20,7 +20,7 @@ We will address some of these issues using `Chained Configurations`. The theory 
         "launches": [                               // Array of launches. Order is respected
             {
                 "name": "Attach Network Core",     // Name of another configuration
-                "folder": "${workspaceRoot}/../net"
+                "folder": "${workspaceFolder}/../net"
             }
         ]
     }
