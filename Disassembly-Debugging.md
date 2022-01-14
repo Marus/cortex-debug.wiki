@@ -15,5 +15,9 @@ While in a debug session and in a paused state, you can invoke the disassembler 
 
 It is difficult to tell if the disassembly is actually accurate.
 * Since arbitrary addresses are used to fetch instructions, we may not be getting the correct ones. Especially if the start address is in the middle of an instruction. We try multiple times to make sure that some known instructions are in the right location -- meaning all others will be as well.
-* The address range may be beyond the limits of memory regions. We try to detect this and display a '??' just before the instruction to indicate that it might be suspicious.
+* The address range may be beyond the limits of memory regions. We try to detect this and display a '??' just before the instruction to indicate that it might be suspicious. In the event that a request to gdb to disassemble fails, we try to reduce the memory to be within the known memory regions and try again. But we still have to satisfy the request from VSCode. You may see something like the following when that occurs (partly in a valid region and partly outside)
+
+![bad disassembly example](https://user-images.githubusercontent.com/41269583/149586705-970bbb57-cad0-469b-97d6-cd2bfe278e57.png)
+
+You can get the regions defined for your device/target using the gdb command `info mem`. If this is empty or wrong then you may see issues with the disassembly not working fully, especially at the boundaries of memory regions.
 * We are not sure how VSCode deals with multiple memory regions that are disjoint. You can have code in ROM, FLASH, external FLASH, SRAM, and all combinations of those memories. They are generally in disjoint address spaces. We know Cortex-Debug and GDB can handle it but not sure if VSCode can. Let us know if you are seeing a problem.
