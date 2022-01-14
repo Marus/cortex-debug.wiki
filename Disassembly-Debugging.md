@@ -5,9 +5,8 @@ While in a debug session and in a paused state, you can invoke the disassembler 
   * It can disassemble an entire executable but it will only do it based on how far you scroll. It is more like on-demand disassembly.
   * You can toggle 'Source code' embedding from the Command Palette.
 [[images/toggle-source.png]] Hint: Create a keyboard shortcut
-* You can arrange your windows such that the disassembly and source code windows are side by side
 * You can single step in either of the windows. If the focus is in the disassembly window, it will do a step/next at an instruction level
-* **Tip:** You can arrange your windows to be in a side-by-side configuration and then invoke `Lock Group` using the `...` menu on top right. This way when you double click on an assembly instruction, the source will open in the other group.
+* **Tip:** You can arrange your windows to be in a side-by-side configuration and then invoke `Lock Group` using the `...` menu on the top right. This way when you double click on an assembly instruction, the source will open in the adjacent group.
 * You can set breakpoints at any instruction just like you do for source files (in the gutter area). The UI to set conditions and hit counts are not yet enabled although our backend supports conditions
 
 [[images/disassemble.gif]]
