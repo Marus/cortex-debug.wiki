@@ -13,6 +13,73 @@ You may know them as OpenOCD, pyOCD, JLinkGDBServer, STLinkServer, etc. GDB by i
 
 GDB-servers are typically enhanced by device vendors by providing their specific algorithms and methods. GDB-serves typically communicate with hardware with USB/Serial/other connections. The gdb-server can also be anywhere so long as there is a a network connection to it. GDB can talk to the gdb-server over any of those methods.
 ### Cortex-Debug
-That is this extension. We tie all the of above together and present it to you as a visual debugger. Cortex-Debug only really talks to GDB but it does start the gdb-server and connects GDB and the gdb-server to each other so they can talk. Cortex-Debug NEVER talks to the GDB-server (so far)
+That is this extension. It tie all the of above together and present it to you as a visual debugger. Cortex-Debug only really talks to GDB but it does start the gdb-server and connects GDB and the gdb-server to each other so they can talk. Cortex-Debug NEVER talks to the GDB-server beyond startup
 
 ![](images/overview/data-flow.png)
+
+# Startup process
+All debuggers within VSCode started using a file called `launch.json`. It will be helpful if you know general aspects of [debugging in VSCode](https://code.visualstudio.com/docs/editor/debugging). Not every debugger is the same and features and methods may differ but at a high level they are all the same.
+
+The debugging process really depends on two things.
+1. The specific gdb-server
+2. The specific device 
+
+A give device may be supported with various gdb-servers and vice versa. Which combination you use is up to you, but make sure it is fully supported and current. Some vendors ship their versions of gdb-servers in which case, you should use that version.
+
+Given tha there are dozens of device manufacturers, thousands of devices and a many gdb-servers it is impossible for us to know the details. What we do provide is what generally *should* work. For instance most devices (and their gdb-servers) provide a reset. But if yours doesn't or does it differently, then you need to adjust those.
+
+At each step of the process, there are things that are customizable. We shall follow in the order of things.
+
+## Start GDB 
+GDB is started putting it in machine interface mode and some basic general commands (like using asynchronous modes, allow de-mangling etc)
+
+## Load symbols for variables and functions using objdump (and nm or gdb)
+This is required for displaying global/static variables and for disassembly later.
+
+## Start the gdb-server
+This is actually a complicated process. Most gdb-servers communicate using TCP ports and so we try to find and allocate the required number of ports. In this system port numbers are not hard coded. The server is launched and look on it stdout/stderr for an indication that the a TCP server has started on the specified TCP port. Every server outputs something different but we know about this.
+## Collect gdb+gdb-server commands for start
+A series of commands are assembled to be passed to gdb (and some to the gdb-server via gdb). In most cases the word `Launch` can be substituted with `Attach`
+
+0. Some basic command like loading utility gdb-scripts and commands for setting radix.
+1. Connect GDB to the gdb-server using a command that looks like `target-select extended-remote 50000`. This will ask gdb to communicate using TCP port 50000 to talk to the gdb-server. Note that this same TCP number has been given to the gdb-server where it has already started a gdb-server
+2. `preLaunchCommands`: A user defined set of commands that should be used before gdb connects to the gdb-server
+3. Built-in launch/attach commands or `overrideLaunchCommands`: The builtin launch commands look like the following<br>
+    ```
+    monitor reset halt
+    target-download
+    monitor reset halt
+    ```
+   The a command starts with the word `monitor` that command is sent by gdb to the gdb-server. Otherwise, it is a command for gdb-itself. The first line halts and resets the device. The second line loads the program specified by your `executable` into the device. If you do not want to load the executable but some other file, you can specify this using `loadFiles` which can be of elf, binary or hex formats. It can be multiple files or none at all using an empty set. If there is nothing to be programmed the line is omitted as wel
+   
+   The last line does a reset again (the programing operation may move the PC and Stack to an unwanted location) and now we are ready to run the program Cortex-Debug has this customized for each gdb-server but the overall goal is the same (PC at the reset-handler, stack and other registers properly initialized like a reset does) while the commands may be different.
+
+   If this is not applicable to your device, replace them using `overrideLaunchCommands`. But the goal should be the same.
+ 4. `postLaunchCommands`: A user defined set of commands that should be used after the device has been reset and ready to go.
+
+## Run the above commands
+All the commands we have collected so far are send to gdb in one go. If anything fails, then the debugging session is terminated.
+
+## RTT and SWO initialization
+Some initialization may have already happened when the server started some may be done at this point. Very gdb-server dependent and the type of trace
+## Finish Start Sequence
+There are multiple options here and they are presented in the order of priority
+1. `runToEntryPoint`: If this is defined, then a temporary breakpoint is set and a `continue` command is issued. We wait for 5 seconds and if it does not succeed, then the program is interrupted for you to examine. Any `postStartSessionCommands` are ignored.
+2. `breakAfterReset`:  If this is defined, the debugger simply stops at the reset handler. This is useful to debug your startup code. However your `postStartSessionCommands` ARE executed.
+3. `postStartSessionCommands`: A user defined set of commands that should be used right after reset. Not used if `runToEntryPoint` is used
+4. If none of the above apply, then the program simply continues until either the user pauses the program or a breakpoint is hit.
+
+After this it is all normal operation.
+# Restart or Reset
+Differences: `Restart` is something VSCode controls and its behavior has been changing but may invoke your `preLaunchTask` which typically does a build if you had it. `Reset` is something added by Cortex-Debug which as the name suggests simply does a reset. After VSCode is done with its thing, it lets Cortex-Debug finish the `Restart`. For Cortex-Debug, they mean the same thing. Most people prefer the `Reset` button as it is generally faster and more meaningful. The Reset process is as follows
+ ## Collect gdb+gdb-server commands for Reset/Restart
+ 1. `preRestartCommands`: A user defined set of commands that should be used before a reset
+ 2. Built-in launch/attach commands or `overrideRestartCommands`: The built-in commands look like the following<br>
+    ```
+    monitor reset halt
+    ```
+   The objective is to halt and reset and the PC should be at the reset handler. You can override this with a set of your own commands. Even an empty set. 
+ 3. `postRestartCommands`: A user defined set of commands that should be used after a reset
+
+## Run the above commands
+These commands are simply executed via gdb. If they all succeed, the same `Finish Start Sequence` described above is re-executed. If any chained configurations exists they are also notified to perform their own Reset/Restart sequences.
