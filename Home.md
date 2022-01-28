@@ -1,6 +1,6 @@
 Cortex-Debug is an extension to add debugging capabilities for ARM Cortex-M devices to Visual Studio Code.
 
-Please read the Overview document to understand this extension better.
+Please read the [Overview document](Overview.md) to understand this extension and the debugging process better.
 
 ### Supported Debug Servers/Probes
 
