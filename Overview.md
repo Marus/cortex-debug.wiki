@@ -43,6 +43,9 @@ This is required for displaying global/static variables and for disassembly late
 
 ## Start the gdb-server
 This is actually a complicated process. Most gdb-servers communicate using TCP ports and so we try to find and allocate the required number of ports. In this system port numbers are not hard coded. The server is launched and look on it stdout/stderr for an indication that the a TCP server has started on the specified TCP port. Every server outputs something different but we know about this.
+
+*At this point, an event is generated to indicate to the frontend that any chained configurations subscribed to the `postStart` event can start*
+
 ## Collect gdb+gdb-server commands for start
 A series of commands are assembled to be passed to gdb (and some to the gdb-server via gdb). In most cases the word `Launch` can be substituted with `Attach`
 
@@ -64,6 +67,8 @@ A series of commands are assembled to be passed to gdb (and some to the gdb-serv
 
 ## Run the above commands
 All the commands we have collected so far are send to gdb in one go. If anything fails, then the debugging session is terminated.
+
+*At this point, an event is generated to indicate to the frontend that any chained configurations subscribed to the `postInit` event can start*
 
 ## RTT and SWO initialization
 Some initialization may have already happened when the server started some may be done at this point. Very gdb-server dependent and the type of trace
@@ -92,7 +97,9 @@ This depends on the kind of termination requested. `Stop` or `Disconnect` using 
 Finally after some timeout, we kill the gdb-server if we had started it. Note that you can have a server of type `external` where it was by started someone else. Rule is simple. If we didn't start it we don't kill it. But even killing is not guaranteed as things can go wrong at the OS level or with gdb. This has been a terrible pain point for us.
 
 ## Run the above commands
-These commands are simply executed via gdb. If they all succeed, the same `Finish Start Sequence` described above is re-executed. If any chained configurations exists they are also notified to perform their own Reset/Restart sequences.
+These commands are simply executed via gdb. If they all succeed, the same `Finish Start Sequence` described above is re-executed.
+
+*If any chained configurations exists they are also notified to perform their own Reset/Restart sequences.*
 
 # Hey, Where is the GUI?
 Everything mentioned above are non-graphical aspects -- the backend where the bulk of the work happens -- also known as the `Debug Adapter` in VSCode lingo. This extension `Cortex-Debug` is actually broken into two parts. The frontend and the backend. Note that VSCode takes care of most of the debugging aspects using their own GUI elements. The front end is has the following responsibilities. 
