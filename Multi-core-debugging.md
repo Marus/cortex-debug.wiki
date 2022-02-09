@@ -7,7 +7,7 @@ We are currently updating VSCode to add better multi-core debugging which requir
 * Information may need to be passed between instances about TCP ports to connect to, etc.
 * Synchronized Restart/Reset/Stop cannot be done
 
-We will address some of these issues using `Chained Configurations`. The theory is as follows. You will need a `primary` configuration (launch or attach type) that will start the GDB Server (OpenOCD, STLink-GdbServer, pyocd, JLinkGDBServer, etc.). The first instance in most cases (except JLink) creates TCP ports for multiple debuggers (gdb) to connect to; one for each processor core. In the case of JLink, one server is launched for each processor core. The `primary` configuration can optionally launch additional configurations. In launch.json, it can look something like
+We will address some of these issues using `Chained Configurations`. The theory is as follows. You will need a `primary` configuration (launch or attach type) that will start the GDB Server (OpenOCD, STLink-GdbServer, pyocd, JLinkGDBServer, etc.). The first instance in most cases (except JLink) creates TCP ports for multiple debuggers (gdb) to connect to; one for each processor core. In the case of JLink, one server is launched for each processor core. The `primary` configuration can optionally launch additional configurations. In `launch.json`, it can look something like
 
 ```JSON
     // What follows is a proposal. Not the FINAL incarnation
@@ -42,11 +42,11 @@ Please use InelliSense that is built into VSCode as an aid when typing. Followin
 | name           | string   | Exact name of the launch configuration. See `folder` below.
 | folder         | string   | Default: "". If not specified or an empty string, it means the current folder but it can be another folder in the workspace. You can either use the full-path name or the simple base-name of the folder as it appears in the .code-workspace file. Case matters.
 | delayMs        | number   | Number of milliseconds to wait to launch this configuration after the `waitOnEvent` event. There is naturally a 5-millisecond delay between launches but you can add to that. The delays are additive in the chain.
-| detached       | boolean  | If 'true' means that the chained launch configuration will have its own server and not shared with the parent. This is typical for 'JLink' gdbservers. For servers like OpenOCD, pyOCD, STLink-GdbServer, this should be false especially for multi-core devices. Unless specified, this is automatically done for you.
+| detached       | boolean  | If 'true' means that the chained launch configuration will have its own server and not shared with the parent. This is typical for 'JLink' gdb-servers. For servers like OpenOCD, pyOCD, STLink-GdbServer, this should be false especially for multi-core devices. Unless specified, this is automatically done for you.
 | lifecycleManagedByParent | boolean | See [Life cycle management](#lifecyle) section below.
 | launches        | array    | Array of launch objects where each launch object describes a chained launch. Applies to top-level only. 
 
-The properties `folder` and `name` are critical to launching another session. The folder should point to a directory to a directory where there is a `<folder>/.vscode/launch.json` file which contains a configuration `name`. Leaving `folder` empty means using the current launch.json file. There is no error checking possible until run-time.
+The properties `folder` and `name` are critical to launching another session. The folder should point to a directory to a directory where there is a `<folder>/.vscode/launch.json` file which contains a configuration `name`. Leaving `folder` empty means using the current `launch.json` file. There is no error checking possible until run-time.
 
 ## Life cycle management {#lifecycle}
 This affects actions like `Restart`, `Reset`, `Stop`, and `Disconnect`.
@@ -61,7 +61,7 @@ When `lifecycleManagedByParent` is false, this item is independently controlled.
 
 ### "lifecycleManagedByParent": true
 
-This is mostly managed by VSCode itself. Note that VSCode controls what happens when VSCode native buttons, commands, and keyboard shortcuts are invoked. When this is true, such global commands are directed to the root of the tree by VSCode automatically and then disseminated to each of the participating children in a top-down fashion. For `Reset` and `Restart` you must have proper customizations in your launch.json to make them do the right/expected thing. The defaults may work.
+This is mostly managed by VSCode itself. Note that VSCode controls what happens when VSCode native buttons, commands, and keyboard shortcuts are invoked. When this is true, such global commands are directed to the root of the tree by VSCode automatically and then disseminated to each of the participating children in a top-down fashion. For `Reset` and `Restart` you must have proper customizations in your `launch.json` to make them do the right/expected thing. The defaults may work.
 
 Life cycle management is independent of the `detached` property. The `detached` property simply says if the session is going to share the parent's server or start its own server. In the case of JLink, all items may be detached from each other but you can still choose how their lice cycles are managed.
 
@@ -81,7 +81,7 @@ These are NOT considered global events/actions. You can use the `Cross Trigger I
 
 ## Windows management
 * **Variables**, **Watch**, and **Stack** windows should work normally and as expected. In the **Stack** Window though there will be one top-level item per configuration. The child configurations will be nested from its parent. We are still experimenting with this and are not sure what is possible with VSCode yet. This is something we have minimal control over.
-* **DebugConsole**: There will be one "Debug Console" for each session. In the "Debug Console", there is a drop-down list of sessions.
+* **Debug Console**: There will be one "Debug Console" for each session. In the "Debug Console", there is a drop-down list of sessions.
 
 * **gdb-server**: There will be one tab per gdb-server launched in the chain. This is also true for multi-session cases where each session that launched a gdb-server has a console. We will not have one tab per child when the server is shared. This affects things like semi-hosting which can be confusing in a multi-core environment. Additional gdb-servers will be named `gdb-server-#` where # is a number. We try to preserve the output from old sessions and re-use the tabs from the old sessions.
 
@@ -89,7 +89,7 @@ These are NOT considered global events/actions. You can use the `Cross Trigger I
 
 * **Peripherals**: Each launch configuration can have an (optional) SVD file provided and the will all show up in the Peripheral Panel. Normally, in multi-core debug scenarios, you should have just one SVD file for all the sessions but this design allows even debugging different processors (from different vendors) all at the same time. We do not check to see if the SVD files you have provided are duplicates. Note that no updates occur if the Peripheral Tree is collapsed, but it does slow down the startup because SVD files are generally large. You may not see a visible slowdown as SVD files are read in a way that does not affect significantly the main debugging process.
 
-* **RTT & SWO**: RTT and SWO are session aware. i.e, each session can have such a thing or not. Normally, there is one instance of RTT and SWO for the entire processor. But having multiple processors with their own RTT/SWO can also work. On a single device, please make sure that SWO/RTT are handled just by one session in the group...there is nothing in the extension that prevents it if your gdb-server and device can support that.
+* **RTT & SWO**: RTT and SWO are session aware. i.e., each session can have such a thing or not. Normally, there is one instance of RTT and SWO for the entire processor. But having multiple processors with their own RTT/SWO can also work. On a single device, please make sure that SWO/RTT are handled just by one session in the group...there is nothing in the extension that prevents it if your gdb-server and device can support that.
 
 ## Other notes
 While some gdb-servers are shared and others are separate, we have chosen a design to use separate GDB instances for each session. While it may be possible to use one GDB instance to debug multiple targets, it is confusing and hard to manage. This design aspect is unlikely to change.
