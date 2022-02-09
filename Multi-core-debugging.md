@@ -1,4 +1,4 @@
-# Multi-core debugging -- WORK IN PROGRESS
+# Multi-core debugging
 
 Previews are now available from the Marketplace.
 
