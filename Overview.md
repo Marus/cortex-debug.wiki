@@ -10,6 +10,8 @@ The main body parts and some terminology to begin
 ### VSCode, and its role
 We all know this one. It is the editor that hosts many useful extensions specializing in various aspects of SW development. But there are rules (enforced via APIs and protocol specifications) and conventions that extensions have to follow to play in the VSCode sandbox. One of these is a debug protocol. VSCode provides the buttons, menus, panes, etc. and in limited areas allows extensions to add to those. VSCode also orchestrates (not implements) the debugging process. We as a debugging extension provide implementations and also provide data to present in the Variables, Watch, Call Stack, etc. windows. Such windows are drawn and the UI is managed by VSCode. VSCode communicates with a debug extension like Cortex-Debug using the [Debug Adapter Protocol](https://microsoft.github.io/debug-adapter-protocol/specification)
 
+VSCode also performs variable substitution in launch.json and handles `preLaunchTask`, `postDebugTask` if any.
+
 ### GDB, the debugger
 While we may call ourselves a debugger, we are not. We are a front-end to the real debugger which is GDB. It knows a lot about executable (ELF or other formats) files, how to set breakpoints, run, step, continue, etc. We translate actions on your buttons, mouse clicks into something gdb can handle and provide you responses. GDB's have special languages to talk to the front end using [GDB machine interface](https://sourceware.org/gdb/onlinedocs/gdb/GDB_002fMI.html) and to the server using the [GDB Remote Serial Protocol](https://sourceware.org/gdb/onlinedocs/gdb/Remote-Protocol.html)
 
