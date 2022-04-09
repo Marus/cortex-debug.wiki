@@ -1,6 +1,16 @@
 *Please read this page* We are just one or two people who maintain this extension for FREE and we have other day jobs. We don't have sponsors and we don't want them right now. If you can help yourselves, you can help us focus on more fundamental things (like live expressions, better memory views, RTOS views, etc.). So please read the docs we have on this Wiki as well as contribute to it. We are super grateful to those who can help improve things. Also, please ask your Silicon vendor (ST, NXP, etc.) to participate and help support their devices/customers specific issues.
 
-And, by all means, submit a new issue after reading this page to help yourselves. Subscribe and help others
+And, by all means, submit a new issue after reading this page to help yourselves. And subscribe to help others
+<details>
+<summary>How to submit an issue, pre-requisites</summary>
+To help things along and get to the bottom of an issue, we <strong>need<strong> things (wish we had a template)
+<ul>
+  <li>Problem Desictiption</li>
+  <li>Operating system type/version. Version numbers for VSCode, Cortex-Debug, gdb, gdb-server (JLink, OpenOCD, STLink, etc.)</li>
+  <li>Copy of your configuration from launch.json. Without this, we will put this issue at the bottom of the pile. This gives us the most insight as to how you are using our extension. If it is long, you can attach it as a collapsible item or an attachment</li>
+  <li>Steps to duplicate the issue</li>
+</ul>
+</details>
 
 ## Debug session does not start as expected
 So many things that can go wrong here since so many different software programs and hardware probes are involved
