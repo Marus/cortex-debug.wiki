@@ -75,7 +75,7 @@ All the commands we have collected so far are send to gdb in one go. If anything
 ## RTT and SWO initialization
 Some initialization may have already happened when the server started some may be done at this point. Very gdb-server dependent and the type of trace
 ## Finish Start Sequence
-Everything up to this point is considered the main launch/attach sequence, and the session (according to VSCode and Cortex-Debug) is considered as started. At this point, we expect the debugger to be stopped at the reset for `launch` and anywhere for `attach`. VSCode also sends commands to set various kinds of breakpoints, does queries for threads and stack frames, etc. when the program finally pauses (even briefly) -- exact details are a bit complicated depending on the options below.
+Everything up to this point is considered the main launch/attach sequence, **and the session (according to VSCode and Cortex-Debug) is considered as started**. At this point, we expect the debugger to be stopped at the reset for `launch` and anywhere for `attach`. VSCode also sends commands to set various kinds of breakpoints, does queries for threads and stack frames, etc. when the program finally pauses (even briefly) -- exact details are a bit complicated depending on the options below.
 
 There are multiple options here and they are presented in the order of priority
 1. `runToEntryPoint`: If this is defined, then a temporary breakpoint is set and a `continue` command is issued. We wait for 5 seconds and if it does not succeed, then the program is interrupted for you to examine. This operation consumes a breakpoint, but it only matters on a Restart/Reset operation. Any `postStartSessionCommands` are ignored.
