@@ -75,11 +75,11 @@ All the commands we have collected so far are send to gdb in one go. If anything
 ## RTT and SWO initialization
 Some initialization may have already happened when the server started some may be done at this point. Very gdb-server dependent and the type of trace
 ## Finish Start Sequence
-There are multiple options here and they are presented in the order of priority
-1. `runToEntryPoint`: If this is defined, then a temporary breakpoint is set and a `continue` command is issued. We wait for 5 seconds and if it does not succeed, then the program is interrupted for you to examine. Any `postStartSessionCommands` are ignored.
-2. `breakAfterReset`:  If this is defined, the debugger simply stops at the reset handler. This is useful to debug your startup code. However your `postStartSessionCommands` ARE executed.
-3. `postStartSessionCommands`: A user defined set of commands that should be used right after reset. Not used if `runToEntryPoint` is used
-4. If none of the above apply, then the program simply continues until either the user pauses the program or a breakpoint is hit.
+Everything up to this point is considered the main launch/attach sequence. At this point, we expect the debugger to be stopped at the reset for `launch` and anywhere for `attach`. There are multiple options here and they are presented in the order of priority
+1. `runToEntryPoint`: If this is defined, then a temporary breakpoint is set and a `continue` command is issued. We wait for 5 seconds and if it does not succeed, then the program is interrupted for you to examine. This operation consumes a breakpoint, but it only matters on a Restart/Reset operation. Any `postStartSessionCommands` are ignored.
+2. `breakAfterReset`:  If this is defined, the debugger simply stops at the reset handler. This is useful to debug your startup code. This operation does not consume a breakpoint. However your `postStartSessionCommands` ARE executed -- this may change in the future.
+3. `postStartSessionCommands`: A user defined set of commands that should be used right after main launch/attach sequence is finished. Not used if `runToEntryPoint` is used
+4. If none of the above apply, then the program simply continues until either the user pauses the program or a breakpoint is hit. Use this to save a breakpoint used for `runToEntryPoint`.
 
 After this it is all normal operation.
 # Restart or Reset
