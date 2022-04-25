@@ -65,7 +65,7 @@ A series of commands are assembled to be passed to gdb (and some to the gdb-serv
    The last line does a reset again (the programing operation may move the PC and Stack to an unwanted location) and now we are ready to run the program Cortex-Debug has this customized for each gdb-server but the overall goal is the same (PC at the reset-handler, stack and other registers properly initialized like a reset does) while the commands may be different.
 
    If this is not applicable to your device, replace them using `overrideLaunchCommands`. But the goal should be the same.
- 4. `postLaunchCommands`: A user defined set of commands that should be used after the device has been reset and ready to go.
+ 4. `postLaunchCommands`: A user defined set of commands that should be used after the device has been reset and ready to go. Despite the name, it these commands are still part of the initial startup sequence.
 
 ## Run the above commands
 All the commands we have collected so far are send to gdb in one go. If anything fails, then the debugging session is terminated.
