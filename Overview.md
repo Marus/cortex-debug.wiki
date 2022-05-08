@@ -4,6 +4,16 @@ It may be helpful if you understand what Cortex-Debug does and some of the thing
 
 This document is not a list of features. It may help you extract the best of this extension after reading this. Please read this document before submitting issues
 
+Before we delve into the process, we need to define what it is we are debugging
+# Debug file(s)
+The most common thing we debug is the ELF file specified by the launch.json property `"executable"`. This file should contain debug symbols that both GDB and Cortex-Debug will read. It also contains the program (instructions and data) that is loaded into the embedded device. But, this may not always be the case and you can customize this aspect
+1. Multiple/different program(s) (instruction and data) files
+You can use the launch.json property `"loadFiles"` to specify what program file(s) to load. Any symbols in these files are ignored. This can be an empty set specifying that no program information should be loaded (flashed) into the device as perhaps the program is loaded some other way (OTA, special bootloaders, etc.). `loadFiles` can be either ELF, binary or intel hex format files and are handled by GDB and the gdb-server. Cortex-Debug simply passes them along
+2. Alternate symbol files
+Instead of using `"executable"` for symbol information, the launch.json property `"symbolFiles"` can be used to specify a set of ELF files (and optional address offset) to use for symbol files. This can also be an empty set in which case, there are zero files to use for symbols. But, there may be a use case.
+
+Both Cortex-Debug and GDB need to have symbol information to be able to provide various facilities (Local/Global/Static variables, proper stack traces, better disassembly, RTOS information, etc.). Make sure you use appropriate compiler options -- like `-g -Og` or `-g -O0` for GCC compiler and linker or you won't see any symbols
+
 # Body parts
 The main body parts and some terminology to begin
 
