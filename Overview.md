@@ -30,7 +30,7 @@ You may know them as OpenOCD, pyOCD, JLinkGDBServer, STLinkServer, etc. GDB by i
 
 GDB-servers are typically enhanced by device vendors by providing their specific algorithms and methods. GDB-serves typically communicate with hardware with USB/Serial/other connections. The gdb-server can also be anywhere so long as there is a a network connection to it. GDB can talk to the gdb-server over any of those methods.
 ### Debug Adapter
-That is this extension. It tie all the of above together and present it to you as a visual debugger. Cortex-Debug only really talks to GDB but it does start the gdb-server and connects GDB and the gdb-server to each other so they can talk. Cortex-Debug NEVER talks to the GDB-server beyond startup
+That is this extension. It ties all the of above together, and presents it to you as a visual debugger. Cortex-Debug only really talks to GDB but it does start the gdb-server and connects GDB and the gdb-server to each other so they can talk. Cortex-Debug NEVER talks to the GDB-server beyond startup
 
 ![](images/overview/data-flow.png)
 
