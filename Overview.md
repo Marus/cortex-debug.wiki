@@ -1,5 +1,3 @@
-PLEASE DO NOT EDIT YET.
-
 It may be helpful if you understand what Cortex-Debug does and some of the things under the hood. Unlike other IDEs (which VSCode is not an IDE), there are no dialog boxes, tons of buttons/menus, here. But there is a lot of flexibility built in, perhaps rarely needed.
 
 This document is not a list of features. It may help you extract the best of this extension after reading this. Please read this document before submitting issues
