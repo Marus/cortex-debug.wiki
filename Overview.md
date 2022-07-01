@@ -65,7 +65,7 @@ A series of commands are assembled to be passed to gdb (and some to the gdb-serv
 3. Built-in launch/attach commands or `overrideLaunchCommands`: The builtin launch commands look like the following<br>
     ```
     monitor reset halt
-    target-download
+    load
     monitor reset halt
     ```
    The a command starts with the word `monitor` that command is sent by gdb to the gdb-server. Otherwise, it is a command for gdb-itself. The first line halts and resets the device. The second line loads the program specified by your `executable` into the device. If you do not want to load the executable but some other file, you can specify this using `loadFiles` which can be of elf, binary or hex formats. It can be multiple files or none at all using an empty set. If there is nothing to be programmed the line is omitted as wel
