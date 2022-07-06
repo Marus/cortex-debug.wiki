@@ -1,6 +1,8 @@
 # Multi-core debugging
 
-Cortex-Debug allows multi-core debugging with multiple debug sessions in one instance of VSCode. Multiple sessions can be independent of multi-core but from a look and feel they feel similar. Multiple sessions can also be started using a [Launch Group or Compound Launch](https://code.visualstudio.com/docs/editor/debugging#_compound-launch-configurations) and they can work. There are a couple of issues with debugging the type of targets we deal with
+This feature is now available as of version 1.4.X
+
+Cortex-Debug allows multi-core debugging with multiple VSCode debug sessions in one instance of VSCode. Multiple sessions can be independent of multi-core but from a look and feel they feel similar. Multiple sessions can also be started using a [Launch Group or Compound Launch](https://code.visualstudio.com/docs/editor/debugging#_compound-launch-configurations) and they can work. There are a couple of issues with debugging the type of targets we deal with
 * All launches are done near simultaneously. Usually, there is a dependency but no dependency can be enforced (not easily anyway)
 * Information may need to be passed between instances about TCP ports to connect to, etc.
 * Synchronized Restart/Reset/Stop cannot be done
@@ -25,7 +27,7 @@ We addressed these issues using `Chained Configurations`. The theory is as follo
 ```
 Most of the properties are available at the top level and for each launch. When specified at the top level, they are inherited by all the launches and each launch item can provide overrides. There is nothing that stops a child configuration from having its own chained configurations. Hence the term `chained`, although that is not recommended or tested.
 
-*One of the design goals is to have each launch configuration be independent of each other as much as possible. You should be able to use any chained configuration in a standalone scenario. As such, certain items may collide when present in a chained situation. Multiple SWO/RTT configurations SVD file specification is another instance. Typically, there should be only one configuration taking this responsibility. We may have a facility to handle this in later revisions*
+*One of the design goals is to have each launch configuration be independent of each other as much as possible. You should be able to use any chained configuration in a standalone scenario. As such, certain items may collide when present in a chained situation. Multiple SWO/RTT configurations SVD file specification is another instance. Typically, there should be only one configuration taking this responsibility. We may have a facility to handle this in later revisions* See [Issue#593](https://github.com/Marus/cortex-debug/issues/593)
 
 Configurations are organized as a tree with the `primary` configuration at the root (more info below). They are typically related in some way. The child launches do not even have to be `cortex-debug` debug configurations. Thay can be any valid configuration specified in `launch.json`
 
