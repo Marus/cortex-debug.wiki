@@ -12,12 +12,12 @@ Cortex-Debug automates the setup of RTT on the host side, while still allowing c
 * It is perfectly fine to have Cortex-Debug enable RTT but do not use any decoders. This way you can use external tools (like JLink tools or custom ones)
 * You can plot RTT data just like you could with SWO. The setup in launch.json is identical. [See this comment](https://github.com/Marus/cortex-debug/issues/456#issuecomment-896021784).
 * **Channel sharing:** You can use the same RTT channels in multiple ways. Cortex-Debug reads the channel data from OpenOCD/JLink once and distributes to all subscribers (terminals & graphs & logfiles). For instance, you can plot a channel and also look at its binary data in a terminal. Just use two decoders with the same channel (actually called port) number.
-* Note: JLink GDB Server has a limitation that it only exposes one channel (channel 0). There is another artifact with RTT channels where you may see output from a previous run at the very beginning.
+* Note: JLink GDB Server has a limitation that it only exposes one channel (it can be any channel 0-15 and the default is 0). There is another artifact with RTT channels where you may see output from a previous run at the very beginning.
 * Note: This implementation does not support Virtual Terminals that you see in the JLink RTTViewer. All output from Channel '0' goes to the same terminal.
 
 # Known issues
-* OpenOCD may not work for everyone. This gdb-server queries checks for the existence of the RTT block as it starts much before main and never tries again. You can set `clearSearch` to `false` to partially work around this. It may still not work the first time the board is powered up or work wrongly if the RTT control block has moved. We are trying to patch OpenOCD but it could take a while since there are so many forks
-* Output at the beginning of a session. Since in most cases SRAM is not cleared on a reset, there may be some data leftover from a previous run. This is especially true with JLink when we terminate a session, will continue to run the program. There are other situations as well. Assume any data seen before entering main is from a previous session.
+* OpenOCD may not work for everyone. This gdb-server queries checks for the existence of the RTT block as it starts much before main and never tries again. You can set `clearSearch` to `false` to partially work around this. It may still not work the first time the board is powered up or work wrongly if the RTT control block has moved. We are trying to patch OpenOCD but it could take a while since there are so many forks. In the meantime, we are experimenting with `rtt_start_retry` to attempt to periodically start RTT and if this works, other workarounds may not be needed.
+* Output at the beginning of a session. Since in most cases SRAM is not cleared on a reset, there may be some data left over from a previous run. This is especially true with JLink when we terminate a session, will continue to run the program. There are other situations as well. Assume any data seen before entering main is from a previous session.
 
 # Integrate RTT FW into your project
 
@@ -45,6 +45,7 @@ There is only one property needed to get started: `enabled`.
 | `polling_interval` | number | `0`    | 0 means use gdb-server default. Or use a number in milliseconds |
 | `decoders` | array | N/A    | N/A    | An array of decoders. See Decoders |
 | `clearSearch` | boolean | `false` | When true, clears the search-string. Only applicable when address is \"auto\". Potential workaround for OpenOCD users until it is patched |
+| `rtt_start_retry` | number | 1000 | Keep trying to start RTT for OpenOCD until it succeeds with given internal in milliseconds. <= 0 means do not retry. Only used for OpenOCD |
 
 # Decoders
 
@@ -67,7 +68,7 @@ This is almost identical to our SWO implementation but added some properties for
 | `prompt` | string  | `""`         | A prompt for "console" and "binary" terminals. A default one is provided if empty |
 | `noprompt` | boolean | `false`    | Totally disable any prompt if true |
 | `noclear`  | boolean | `false`    | Normally the terminals are cleared on a new session. If this option is set to `true`, then new output is simply appended |
-| `logfile`  | string  | `""`       | The raw data read from the RTT channel is saved to a log file. The `noclear` options also applies to log files |
+| `logfile`  | string  | `""`       | The raw data read from the RTT channel is saved to a log file. The `noclear` options also apply to log files |
 | `encoding` | string  | `"unsigned"` | For `"binary"` and `"graph"` `type`s. Encoding for parsing binary data. `"unsigned"` (Default), `"signed"`, `"Q16.16"` and `"float"` are valid values |
 | `iencoding` | string | `"utf8"`   | This is the encoding used when data is sent from the terminal to the FW. Valid choices are "utf8", "ascii", "ucs2", "utf16le". It is best to use "utf8" because of its compatibility with 7-bit ascii |
 | `scale`     | number  | `1.0`      | For `"binary"` and `"graph"` `type`s. The decoded values are multiplied by this number |
