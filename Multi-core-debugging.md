@@ -15,6 +15,7 @@ We addressed these issues using `Chained Configurations`. The theory is as follo
     "chainedConfigurations": {
         "enabled": true,
         "waitOnEvent": "postInit",
+        "detached": false,                         // Set this to true for JLink, false for most other type servers
         "lifecycleManagedByParent": true,
         "launches": [                              // Array of launches. Order is respected
             {
