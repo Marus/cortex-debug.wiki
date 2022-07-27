@@ -12,4 +12,4 @@
     * `./bootstrap`
     * `contrib/cross-build.sh`
 1. Build output can be found in the **code/-root/usr** directory.
-1. Download libusb from https://libusb.info, from the archive file copy **MinGW64\dll\libusb-1.0.dll** to the folder containing just built **openocd.exe**
+1. Download libusb from https://libusb.info, from the archive file copy **VS2015-x64\dll\libusb-1.0.dll** to the folder containing just built **openocd.exe**
