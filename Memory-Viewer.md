@@ -28,14 +28,14 @@ These are my current thoughts. A lot of my thinking comes from what embedded IDE
   * When vscode opens, all views are restored in the `orphaned` state
 * View and Windows
   * Two choices
-  * ~~`Multi-Window`~~ per memory view~~
-  * `Single-window` hosts all memory views. Kinda like the Terminal. *This is my preferred method*
-    * Can be hosted in the OUTPUT panels alongside TERMINAL.
-    * Can be hoisted into the Editor area
-    * Two choices (no preference yet but will only do one style)
-      * TERMINAL style: The design will be four columns. Inspector | Addr+Data | Decoded-text | View-Selector
-      * Tabbed view: Each memory element is in a TAB and has the ability to add a new view by clicking on a '+' button.
-    * Obvious flaw is you can only see one memory view at a time Probably 99% use case
+    * ~~`Multi-Window`~~ per memory view~~
+    * `Single-window` hosts all memory views. Kinda like the Terminal. *This is my preferred method*
+      * Can be hosted in the OUTPUT panels alongside TERMINAL.
+      * Can be hoisted into the Editor area
+      * Two choices (no preference yet but will only do one style)
+        * TERMINAL style: The design will be four columns. Inspector | Addr+Data | Decoded-text | View-Selector
+        * Tabbed view: Each memory element is in a TAB and has the ability to add a new view by clicking on a '+' button.
+      * Obvious flaw is you can only see one memory view at a time Probably 99% use case
 * Efficiency is paramount.
   * Request as little memory as possible -- just the viewport and a bit beyond in either direction
   * Provide infinite scrolling until reads fail and handle failures gracefully
