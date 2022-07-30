@@ -30,6 +30,7 @@ These are my current thoughts. A lot of my thinking comes from what embedded IDE
   * When vscode closes, all `connected` and `orphaned` windows are saved in some storage - like global storage for workspace.
   * When vscode opens, all views are restored in the `orphaned` state
 * View and Windows
+  * Would like to have expressions for an address that is resolved by evaluating. The window/tab will be named using said expression and shall be editable (if UI allows)
   * Two choices
     * ~~`Multi-Window` one window per memory view~~
       * In this case, the windows will all be in the editor area
