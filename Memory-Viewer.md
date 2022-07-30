@@ -28,7 +28,8 @@ These are my current thoughts. A lot of my thinking comes from what embedded IDE
   * When vscode opens, all views are restored in the `orphaned` state
 * View and Windows
   * Two choices
-    * ~~`Multi-Window`~~ per memory view~~
+    * ~~`Multi-Window`~~ one window per memory view~~
+      * In this case, the windows will all be in the editor area
     * `Single-window` hosts all memory views. Kinda like the Terminal. *This is my preferred method*
       * Can be hosted in the OUTPUT panels alongside TERMINAL.
       * Can be hoisted into the Editor area
