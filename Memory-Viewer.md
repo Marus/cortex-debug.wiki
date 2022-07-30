@@ -1,6 +1,6 @@
 # Memory Viewer/Editor Design
 These are my current thoughts. A lot of my thinking comes from what embedded IDEs do for memory views. Even non-embedded IDEs such as Visual Studio do a good job at this. What we have in VSCode today has a few shortcomings, some of which are easily addressed but not sure if these ideas will be entertained.
-* Not very efficient. Asking for 128KB is a bit much and it interferes with the user experience for fast single stepping.
+* Not very efficient. Asking for 128KB is a bit much and it interferes with the user experience for fast single stepping. Some gdb-servers can't even comply. OpenOCD used to have an (8KB - 1) limit on memory reads. In cortex-debug we actually go out of our way to split up large requests into 4KB chunks for SVD view.
 * It currently does not update when the program pauses...when this is implemented, item #1 above will become a big problem.
 * Lifecycle is not very user-friendly. Windows should be persistent -- even across a reload/restart of VSCode.
 * Addresses are not reflected in the memory view -- they always start from `0x00000000`. I have to use a calculator to figure out which is where. I believe I had already fixed this but is not being used.
