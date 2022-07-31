@@ -5,6 +5,8 @@ These are my current thoughts. A lot of my thinking comes from what embedded IDE
 * Lifecycle is not very user-friendly. Windows should be persistent -- even across a reload/restart of VSCode.
 * Addresses are not reflected in the memory view -- they always start from `0x00000000`. I have to use a calculator to figure out which is where. I believe I had already fixed this but is not being used.
 
+It is preferable that vscode/hex-editor meets the goals or let us help in achieving that, but I am not sure we will get an agreement on the goals.
+
 ## Design notes
 * We create a new extension or provide an API from the existing cortex-debug extension. We want to be a client of a debug session. We are not the primary debug adapter client which provides debug configurations, aids in launch/attach, etc. We are independent, secondary clients that work on active debug sessions and provide a service. How this service becomes available is TBD
 * Each debug session shall have zero or more **persistent** memory views
