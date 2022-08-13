@@ -1,12 +1,13 @@
+BMP support works not only for the USB serial port presented by the "classic" BMP, but also for a BMP built on an ESP32 WiFi platform, and for hosted builds (BMDA) too.
+
 ### `BMPGDBSerialPort`
-This works not only for the USB serial port presented by the "classic" BMP, but also for a BMP built on an ESP32 WiFi platform.
 
-It turns out that while the option contains the name *"SerialPort"* the script is just passing this into a GDB launch as an argument.
+While the option mentions a `SerialPort`, the plug-in is just passing its value to a GDB launch as an argument.
 
-This can also be the hostname and port offered by the ESP32 server, which is configured as a DHCP client hostname=espressif, gdb port=2345 on  my home LAN.
+This can also be the hostname and port offered by the ESP32 server or a hosted BMDA build.
 
+A BMP-based *launch.json* configuration could look like this:
 
-This is a fragment of the *launch.json*
 ```json
 {
     "name": "BMP attach",
