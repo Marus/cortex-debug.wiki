@@ -39,9 +39,10 @@ It is preferable that vscode/hex-editor meets the goals or let us help in achiev
     * `Single-window` hosts all memory views. Kinda like the Terminal. *This is my preferred method*
       * Can be hosted in the OUTPUT panels alongside TERMINAL.
       * Can be hoisted into the Editor area
-      * Two choices (no preference yet but will only do one style)
+      * Three choices (no preference yet but will only do one style)
         * TERMINAL style: The design will be four columns. Inspector | Addr+Data | Decoded-text | View-Selector
         * Tabbed view: Each memory element is in a TAB and has the ability to add a new view by clicking on a '+' button.
+        * Drop down list of views, similar to 'OUTPUT' or 'DEBUG CONSOLE'. Saves key vertical real estate.
       * Obvious flaw is you can only see one memory view at a time Probably 99% use case
 * Efficiency is paramount.
   * Request as little memory as possible -- just the viewport and a bit beyond in either direction
