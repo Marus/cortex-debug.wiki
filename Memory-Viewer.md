@@ -1,3 +1,8 @@
+# New Memory View
+Since publishing this wiki, we have moved on. Al of the ideas listed below have been implemented as a separate extension. You can see it here. https://github.com/haneefdm/memview
+
+But please read the rest below to see why we did it.
+
 # Memory Viewer/Editor Design
 These are my current thoughts. A lot of my thinking comes from what embedded IDEs do for memory views. Even non-embedded IDEs such as Visual Studio do a good job at this. What we have in VSCode today has a few shortcomings, some of which are easily addressed but not sure if these ideas will be entertained.
 * Not very efficient. Asking for 128KB is a bit much and it interferes with the user experience for fast single stepping. Some gdb-servers can't even comply. OpenOCD used to have an (8KB - 1) limit on memory reads. In cortex-debug we actually go out of our way to split up large requests into 4KB chunks for SVD view.
