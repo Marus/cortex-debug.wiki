@@ -15,7 +15,7 @@ Example launch.json:
             "device": "STM32F103RB",
             "interface": "swd",
             "serverArgs": [
-                "-gui"
+                // "-gui"
             ],
             "ipAddress": null,
             "serialNumber": null,
