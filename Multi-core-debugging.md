@@ -10,7 +10,8 @@ Cortex-Debug allows multi-core debugging with multiple VSCode debug sessions in 
 We addressed these issues using `Chained Configurations`. The theory is as follows. You will need a `primary` configuration (launch or attach type) that will start the GDB Server (OpenOCD, STLink-GdbServer, pyocd, JLinkGDBServer, etc.). The first instance in most cases (except JLink) creates TCP ports for multiple debuggers (gdb) to connect to; one for each processor core. In the case of JLink, one server is launched for each processor core. The `primary` configuration can optionally launch additional configurations. In `launch.json`, it can look something like
 
 ```JSON
-    // Following two are needed for cases where gdb-server is shared. Like OpenOCD and PyOCD. Not for JLink
+    // Following two are needed for cases where gdb-server is shared. Like OpenOCD and PyOCD.
+    // Not for JLink and STLink where the sharing happens at the LINK level and not at the server level
     "numberOfProcessors": 3,
     "targetProcessor": 1,
     "chainedConfigurations": {
