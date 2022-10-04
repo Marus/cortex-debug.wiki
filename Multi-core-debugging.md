@@ -157,7 +157,7 @@ Here is an example of `launch.json` :
                 "enabled": true,
                 "waitOnEvent": "postInit",
                 "detached": true,
-                "delayMs":10000,    // Wait 10s, could be optimized
+                "delayMs":5000,    // Wait 5s, could be optimized
                 "lifecycleManagedByParent": true,   
                 "launches": [ 
                     {
