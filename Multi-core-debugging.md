@@ -96,5 +96,105 @@ There are instances where some peripherals may only be accessible from a given c
 
 ## ST-Link notes
 
+
+STMicroelectronics has a couple of dual-core micocontrollers in its portfolio. Below is an example of using Cortex-Debug to work on an STM32WL55 which has a Cortex-M4 and a Cortex-M0+. Following instructions should be valid for STM32WB series and maybe other dual core MCUs from STMicro.
+
+The systems starts with the startup of the Cortex-M4. The firmware on the Cortex-M4 then enables some flags to wake up the Cortex-M0+.
+
+To use Cortex-Debug, three launch configs can be used : one for the Cortex-M4, one for the Cortex-M0+, and one that uses `chainedConfigurations` to enable debugging both cores at the same time.
+
+Debugging the Cortex-M0+ can only be done in `attach` mode because of the way the core is woken up by the Cortex-M4. Therefore the firmware for the Cortex-M0+ needs to be downloaded seperately before it can be debugged. It is possible to use a `preLaunchTask` in the Cortex-M4 launch to use a task that downloads the Cortex-M0+ firmware to the device.
+
+Here is an example of `launch.json` :
+
+```
+        {
+            "name": "Debug CM4 - ST-Link",
+            "cwd": "${workspaceFolder}",
+            "type": "cortex-debug",
+            "executable": "${workspaceFolder}/build/project_CM4",
+            "request": "launch",        
+            "servertype": "stlink",
+            "device": "STM32WL55JC",
+            "interface": "swd",
+            "runToEntryPoint": "main",
+            "svdFile": "${workspaceFolder}/STM32WL5x_CM4.svd",
+            "v1": false,
+            "showDevDebugOutput": "both",
+            "serverArgs": [
+                "-l", "1",
+                "-m", "0",
+                "-k",
+                "-t","-s"
+            ],
+        },
+        {
+            /* In this launch config, the CM4 debug is started,
+            then we wait 10s for the M0 to boot. After than,
+            a launch config to attach to the CM0PLUS is started.
+            */
+            "name": "Debug CM4+CM0 - ST-Link",
+            "cwd": "${workspaceFolder}",
+            "type": "cortex-debug",
+            "executable": "${workspaceFolder}/build/project_CM4",
+            "request": "launch",
+            "servertype": "stlink",
+            "device": "STM32WL55JC",
+            "interface": "swd",
+            "serialNumber": "",
+            // "runToEntryPoint": "main",       // No run to main to let the CM4 reach the start point of the CM0PLUS
+            "svdFile": "${workspaceFolder}/STM32WL5x_CM4.svd",
+            "v1": false,
+            "showDevDebugOutput": "both",
+            "serverArgs": [
+                "-l", "1",
+                "-m", "0",
+                "-k",
+                "-t","-s"
+            ],
+
+            "chainedConfigurations": {
+                "enabled": true,
+                "waitOnEvent": "postInit",
+                "detached": true,
+                "delayMs":10000,    // Wait 10s, could be optimized
+                "lifecycleManagedByParent": true,   
+                "launches": [ 
+                    {
+                        "name": "Attach CM0 - ST-Link",
+                        "folder": "${workspaceFolder}"
+                    }
+                ]
+            }
+        },
+        {
+            "name": "Attach CM0 - ST-Link",
+            "cwd": "${workspaceFolder}",    
+            "type": "cortex-debug",
+            "executable": "${workspaceFolder}/build/project_CM0PLUS",
+            "request": "attach", 
+            "servertype": "stlink",
+            "device": "STM32WL55JC",
+            "interface": "swd",
+            "serialNumber": "",
+            "svdFile": "${workspaceFolder}/STM32WL5x_CM0P.svd",
+            "v1": false,
+            "showDevDebugOutput": "both",
+            "serverArgs": [
+                "-l", "1",
+                "-m", "1",
+                "-t", "-s",
+            ],
+        }
+
+```
+
+Several things are important to take from this `launch.json`  example:
+- `-m` option is used to indicate which Core the debugger will be connected
+- `-t` indicate that the ST-LINK probe is shared
+- The delay for the chained configuration. You can also start the M4 launch, click continue, and then start the M0 launch. You can try optimizing the delay. If you get `Target unknown error 32` on the launch of the second gdbserver, it means the Cortex-M4 did not have time to start the Cortex-M0+.
+- Only the Cortex-M4 uses the option `-k` (connect under reset) because of the startup process of the Cortex-M0+
+- Connecting to the Cortex-M0+ is always done in attach mode
+
 ## Other notes
 While some gdb-servers are shared and others are separate, we have chosen a design to use separate GDB instances for each session. While it may be possible to use one GDB instance to debug multiple targets, it is confusing and hard to manage. This design aspect is unlikely to change.
