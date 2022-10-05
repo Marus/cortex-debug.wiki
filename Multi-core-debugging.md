@@ -103,7 +103,9 @@ The systems starts with the startup of the Cortex-M4. The firmware on the Cortex
 
 To use Cortex-Debug, three launch configs can be used : one for the Cortex-M4, one for the Cortex-M0+, and one that uses `chainedConfigurations` to enable debugging both cores at the same time.
 
-Debugging the Cortex-M0+ can only be done in `attach` mode because of the way the core is woken up by the Cortex-M4. Therefore the firmware for the Cortex-M0+ needs to be downloaded seperately before it can be debugged. It is possible to use a `preLaunchTask` in the Cortex-M4 launch to use a task that downloads the Cortex-M0+ firmware to the device.
+Debugging the Cortex-M0+ can only be done in `attach` mode because of the way the core is woken up by the Cortex-M4.
+
+When debugging the Cortex-M4, it is recommended to also flash the firmware of the Cortex-M0+. This is done below using `loadFiles`.
 
 Here is an example of `launch.json` :
 
@@ -113,6 +115,10 @@ Here is an example of `launch.json` :
             "cwd": "${workspaceFolder}",
             "type": "cortex-debug",
             "executable": "${workspaceFolder}/build/project_CM4",
+            "loadFiles": [
+                "${workspaceFolder}/build/project_CM4",
+                "${workspaceFolder}/build/project_CM0PLUS",
+            ],
             "request": "launch",        
             "servertype": "stlink",
             "device": "STM32WL55JC",
@@ -137,6 +143,10 @@ Here is an example of `launch.json` :
             "cwd": "${workspaceFolder}",
             "type": "cortex-debug",
             "executable": "${workspaceFolder}/build/project_CM4",
+            "loadFiles": [
+                "${workspaceFolder}/build/project_CM4",
+                "${workspaceFolder}/build/project_CM0PLUS",
+            ],
             "request": "launch",
             "servertype": "stlink",
             "device": "STM32WL55JC",
