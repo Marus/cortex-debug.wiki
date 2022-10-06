@@ -36,6 +36,9 @@ Once the server starts, we wait for an indication that the server is ready to ac
   <li>There is another gdb-server session already running and it needs to be terminated before we can start another. A good indication of this is when we chose TCP port numbers that don't start at 50000</li>
   <li>Of course, the infamous there is no HW to connect to</li>
 </ul>
+
+If you know the indication string that produces your server, you can specify it using the `overrideGDBServerStartedRegex` parameter into your `launch.json`. As the name implies, you can use Regex inside it, which might be useful if the message can be, for example, "hardware has 6 breakpoints, 4 watchpoints" or "hardware has 4 breakpoints, 2 watchpoints" (in case of a generic configuration)
+
 </details>
 
 ## gdb does not start or run as expected
