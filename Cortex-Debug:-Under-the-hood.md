@@ -26,7 +26,7 @@ While we may call ourselves a debugger, we are not. We are a front-end to the re
 ### GDB-server
 You may know them as OpenOCD, pyOCD, JLinkGDBServer, STLinkServer, etc. GDB by itself does not know anything about your device. It does know what an ARM architecture looks like but has no clue about much else. It relies on a program called gdb-server that provides that knowledge and services. Among services, the gdb-server helps create a breakpoint. GDB knows the instruction address of the breakpoint but does not know how to actually create a breakpoint in the device (especially for a FLASH-based device, which registers to set, etc.) GDB does not know how to load (program) the device with the executable file. It asks the gdb-server to load the program for it by giving the gdb-server address(es) and relevant data.
 
-GDB-servers are typically enhanced by device vendors by providing their specific algorithms and methods. GDB-serves typically communicate with hardware with USB/Serial/other connections. The gdb-server can also be anywhere so long as there is a network connection to it. GDB can talk to the gdb-server over any of those methods.
+GDB-servers are typically enhanced by device vendors by providing their specific algorithms and methods. GDB-server typically communicates with hardware with USB/Serial/other connections. The gdb-server can also be anywhere so long as there is a network connection to it. GDB can talk to the gdb-server over any of those methods.
 ### Debug Adapter
 That is this extension. It ties all the of above together and presents it to you as a visual debugger. Cortex-Debug only really talks to GDB but it does start the gdb-server and connects GDB and the gdb-server to each other so they can talk. Cortex-Debug NEVER talks to the GDB-server beyond startup
 
@@ -100,7 +100,8 @@ Differences: `Restart` is something VSCode controls and its behavior has been ch
     ```
     monitor reset halt
     ```
-   The objective is to halt and reset and the PC should be at the reset handler. You can override this with a set of your own commands. Even an empty set. 
+   The objective is to halt and reset and the PC should be at the reset handler. You can override this with a set of your own commands. Even an empty set.
+
  3. `postRestartCommands`: A user-defined set of commands that should be used after a reset
 
 ## Session Termination
