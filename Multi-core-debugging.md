@@ -45,12 +45,12 @@ Please use InelliSense that is built into VSCode as an aid when typing. Followin
 | folder         | string   | Default: "". If not specified or an empty string, it means the current folder but it can be another folder in the workspace. You can either use the full-path name or relative path name of the folder as it appears in the .code-workspace file. Case matters. And, it has to be a known VSCode workspace folder and not just any ordinary folder
 | delayMs        | number   | Number of milliseconds to wait to launch this configuration after the `waitOnEvent` event. There is naturally a 5-millisecond delay between launches but you can add to that. The delays are additive in the chain.
 | detached       | boolean  | If 'true' means that the chained launch configuration will have its own server and not shared with the parent. This is typical for 'JLink' gdb-servers. For servers like OpenOCD, pyOCD, STLink-GdbServer, this should be false especially for multi-core devices. Unless specified, this is automatically done for you.
-| lifecycleManagedByParent | boolean | See [Life cycle management](#lifecyle) section below.
+| lifecycleManagedByParent | boolean | See [Life cycle management](#life-cycle-management) section below.
 | launches        | array    | Array of launch objects where each launch object describes a chained launch. Applies to top-level only. 
 
 The properties `folder` and `name` are critical to launching another session. The folder should point to a directory to a directory where there is a `<folder>/.vscode/launch.json` file which contains a configuration `name`. Leaving `folder` empty means using the current `launch.json` file. There is no error checking possible until run-time.
 
-## Life cycle management {#lifecycle}
+## Life cycle management
 This affects actions like `Restart`, `Reset`, `Stop`, and `Disconnect`.
 
 All chained launch configurations are maintained as a tree that represents a grouping and parent-child relationship.
