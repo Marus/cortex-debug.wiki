@@ -13,6 +13,7 @@ Please read the [Overview document](https://github.com/Marus/cortex-debug/wiki/C
 * OpenOCD (Note: Please use the latest version, 0.11.0 when writing this, [prebuilt binaries for Windows](https://github.com/ntfreak/openocd/releases/tag/v0.11.0))
   * Many vendors (ST, Cypress/Infineon) ship their own modified versions of OpenOCD. You must use their version to be fully compatible with their devices
 * QEMU Emulated Environment
+* Renode Emulated Environment
 
 ### Publications with configuration examples you may find useful
 * [VSCode ARM Cortex-M debugging](https://higaski.at/vscode-arm-cortex-m-debugging/)
