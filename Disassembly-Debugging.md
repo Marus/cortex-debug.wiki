@@ -1,7 +1,7 @@
 This is an experimental feature for both Cortex-Debug and VSCode and is available in pre-release versions. It is pretty usable and we would appreciate some feedback. Note that all the presentation is done by VSCode, while we provide the data to present.
 
 While in a debug session and in a paused state, you can invoke the disassembler and view the disassembly for that source code. This `Disassembly` view is provided by Microsoft/VSCode and I would still consider it a work in progress but it has been functional thus far. Cortex-Debug provides the backend and VSCode provides the window/menus that you interact with. Here are the features thus far
-* Trigger Disassembly either from the editor or in the `CALL STACK` window by right-clicking
+* Trigger Disassembly either from the editor or in the `CALL STACK` window by right-clicking on any frame of any thread
   * It can disassemble an entire executable but it will only do it based on how far you scroll. It is more like on-demand disassembly.
   * You can toggle 'Source code' embedding from the Command Palette.
 [[images/toggle-source.png]] Hint: Create a keyboard shortcut
