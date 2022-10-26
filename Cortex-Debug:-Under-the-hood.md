@@ -6,9 +6,9 @@ Before we delve into the process, we need to define what it is we are debugging
 # Debug file(s)
 The most common thing we debug is the ELF file specified by the launch.json property `"executable"`. This file should contain debug symbols that both GDB and Cortex-Debug will read. It also contains the program (instructions and data) that is loaded into the embedded device. But, this may not always be the case and you can customize this aspect
 1. Multiple/different program(s) (instruction and data) files
-You can use the launch.json property `"loadFiles"` to specify what program file(s) to load. Any symbols in these files are ignored. This can be an empty set specifying that no program information should be loaded (flashed) into the device as perhaps the program is loaded some other way (OTA, special bootloaders, etc.). `loadFiles` can be either ELF, binary or intel hex format files and are handled by GDB and the gdb-server. Cortex-Debug simply passes them along
+You can use the launch.json property `"loadFiles"` to specify what program file(s) to load. Any symbols in these files are ignored. This can be an empty set specifying that no program information should be loaded (flashed) into the device as perhaps the program is loaded some other way (OTA, special bootloaders, etc.). `loadFiles` can be either ELF, binary or intel hex format files and are handled by GDB and the gdb-server. Cortex-Debug simply passes them along.
 2. Alternate symbol files
-Instead of using `"executable"` for symbol information, the launch.json property `"symbolFiles"` can be used to specify a set of ELF files (and optional address offset) to use for symbol files. This can also be an empty set in which case, there are zero files to use for symbols. But, there may be a use case.
+Instead of using `"executable"` for symbol information, the launch.json property `"symbolFiles"` can be used to specify a set of ELF files (and optional address offsets) to use for symbol files. This can also be an empty set, in which case there are zero files to use for symbols. But, there may be a use case.
 
 Both Cortex-Debug and GDB need to have symbol information to provide various facilities (Local/Global/Static variables, proper stack traces, better disassembly, RTOS information, etc.). Make sure you use appropriate compiler options -- like `-g -Og` or `-g -O0` for GCC compiler and linker or you won't see any symbols
 
@@ -21,10 +21,10 @@ We all know this one. It is the editor that hosts many useful extensions special
 VSCode also performs variable substitution in launch.json and handles `preLaunchTask`, `postDebugTask` if any.
 
 ### GDB, the debugger
-While we may call ourselves a debugger, we are not. We are a front-end to the real debugger which is GDB. It knows a lot about executable (ELF or other formats) files, how to set breakpoints, run, step, continue, etc. We translate actions on your buttons, mouse clicks into something gdb can handle and provide you responses. GDB's have special languages to talk to the front end using [GDB machine interface](https://sourceware.org/gdb/onlinedocs/gdb/GDB_002fMI.html) and to the server using the [GDB Remote Serial Protocol](https://sourceware.org/gdb/onlinedocs/gdb/Remote-Protocol.html)
+While we may call ourselves a debugger, we are not. We are a front-end to the real debugger, which is GDB. It knows a lot about executable (ELF or other formats) files, how to set breakpoints, run, step, continue, etc. We translate actions on your buttons, mouse clicks into something gdb can handle and provide you responses. GDB's have special languages to talk to the front end using [GDB machine interface](https://sourceware.org/gdb/onlinedocs/gdb/GDB_002fMI.html) and to the server using the [GDB Remote Serial Protocol](https://sourceware.org/gdb/onlinedocs/gdb/Remote-Protocol.html)
 
 ### GDB-server
-You may know them as OpenOCD, pyOCD, JLinkGDBServer, STLinkServer, etc. GDB by itself does not know anything about your device. It does know what an ARM architecture looks like but has no clue about much else. It relies on a program called gdb-server that provides that knowledge and services. Among services, the gdb-server helps create a breakpoint. GDB knows the instruction address of the breakpoint but does not know how to actually create a breakpoint in the device (especially for a FLASH-based device, which registers to set, etc.) GDB does not know how to load (program) the device with the executable file. It asks the gdb-server to load the program for it by giving the gdb-server address(es) and relevant data.
+You may know them as OpenOCD, pyOCD, JLinkGDBServer, STLinkServer, etc. GDB by itself does not know anything about your device. It does know what an ARM architecture looks like but has no clue about much else. It relies on a program called a gdb-server that provides that knowledge and services. Among services, the gdb-server helps create breakpoints. GDB knows the instruction address of the breakpoint but does not know how to actually create a breakpoint in the device (especially for a FLASH-based device, which registers to set, etc.) GDB does not know how to load (program) the device with the executable file. It asks the gdb-server to load the program for it by giving the gdb-server address(es) and relevant data.
 
 GDB-servers are typically enhanced by device vendors by providing their specific algorithms and methods. GDB-server typically communicates with hardware with USB/Serial/other connections. The gdb-server can also be anywhere so long as there is a network connection to it. GDB can talk to the gdb-server over any of those methods.
 ### Debug Adapter
@@ -33,7 +33,7 @@ That is this extension. It ties all the of above together and presents it to you
 ![](images/overview/data-flow.png)
 
 # Startup process
-All debuggers within VSCode started using a file called `launch.json`. It will be helpful if you know the general aspects of [debugging in VSCode](https://code.visualstudio.com/docs/editor/debugging). Not every debugger is the same and features and methods may differ but at a high level, they are all the same.
+All debuggers within VSCode are started using a file called `launch.json`. It will be helpful if you know the general aspects of [debugging in VSCode](https://code.visualstudio.com/docs/editor/debugging). Not every debugger is the same and features and methods may differ but at a high level, they are all the same.
 
 The debugging process really depends on two things.
 1. The specific gdb-server
@@ -46,13 +46,13 @@ Given that there are dozens of device manufacturers, thousands of devices, and m
 At each step of the process, there are things that are customizable. We shall follow in the order of things.
 
 ## Start GDB 
-GDB is started putting it in machine interface mode and some basic general commands (like using asynchronous modes, allow de-mangling etc)
+GDB is started, putting it in machine interface mode, and issuing some basic commands (like using asynchronous modes, allow de-mangling, etc.)
 
 ## Load symbols for variables and functions using objdump (and nm or gdb)
 This is required for displaying global/static variables and for disassembly later.
 
 ## Start the gdb-server
-This is actually a complicated process. Most gdb-servers communicate using TCP ports and so we try to find and allocate the required number of ports. In this system, port numbers are not hard coded. The server is launched and look at stdout/stderr for an indication that a TCP server has started on the specified TCP port. Every server outputs something different but we know about this.
+This is actually a complicated process. Most gdb-servers communicate using TCP ports and so we try to find and allocate the required number of ports. In this system, port numbers are not hard coded. The server is launched, and we look at stdout/stderr for an indication that a TCP server has started on the specified TCP port. Every server outputs something different but we know about this.
 
 *At this point, an event is generated to indicate to the frontend that any chained configurations subscribed to the `postStart` event can start*
 
@@ -68,9 +68,9 @@ A series of commands are assembled to be passed to gdb (and some to the gdb-serv
     load
     monitor reset halt
     ```
-   The a command starts with the word `monitor` that command is sent by gdb to the gdb-server. Otherwise, it is a command for gdb-itself. If a command starts with a `-`, then it needs to be a gdb machine-interface command. The first line halts and resets the device. The second line loads the program specified by your `executable` into the device. If you do not want to load the executable but some other file, you can specify this using `loadFiles` which can be of elf, binary or hex formats. It can be multiple files or none at all using an empty set. If there is nothing to be programmed the line is omitted as well
+   When a command starts with the word `monitor`, that command is sent by gdb to the gdb-server. Otherwise, it is a command for gdb itself. If a command starts with a `-`, then it needs to be a gdb machine-interface command. The first line halts and resets the device. The second line loads the program specified by your `executable` into the device. If you do not want to load the executable but some other file, you can specify this using `loadFiles` which can be of elf, binary or hex formats. It can be multiple files or none at all using an empty set. If there is nothing to be programmed the line is omitted as well
    
-   The last line does a reset again (the programming operation may move the PC and Stack to an unwanted location) and now we are ready to run the program Cortex-Debug has this customized for each gdb-server but the overall goal is the same (PC at the reset-handler, stack and other registers properly initialized as a reset does) while the commands may be different.
+   The last line does a reset again (the programming operation may move the PC and Stack to an unwanted location) and now we are ready to run the program. Cortex-Debug has this customized for each gdb-server but the overall goal is the same (PC at the reset-handler, stack and other registers properly initialized as a reset does) while the commands may be different.
 
    If this is not applicable to your device, replace them using `overrideLaunchCommands`. But the goal should be the same.
  4. `postLaunchCommands`: A user-defined set of commands that should be used after the device has been reset and ready to go. Despite the name, it these commands are still part of the initial startup sequence.
