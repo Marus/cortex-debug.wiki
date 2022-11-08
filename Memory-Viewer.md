@@ -1,16 +1,16 @@
 # New Memory View
-Since publishing this wiki, we have moved on. Al of the ideas listed below have been implemented as a separate extension. You can see it here. https://github.com/mcu-debug/memview
+Since publishing this wiki, we have moved on. All of the ideas listed below have been implemented as a separate extension. You can see it here. https://github.com/mcu-debug/memview
 
 But please read the rest below to see why we did it.
 
 # Memory Viewer/Editor Design
 These are my current thoughts. A lot of my thinking comes from what embedded IDEs do for memory views. Even non-embedded IDEs such as Visual Studio do a good job at this. What we have in VSCode today has a few shortcomings, some of which are easily addressed but not sure if these ideas will be entertained.
 * Not very efficient. Asking for 128KB is a bit much and it interferes with the user experience for fast single stepping. Some gdb-servers can't even comply. OpenOCD used to have an (8KB - 1) limit on memory reads. In cortex-debug we actually go out of our way to split up large requests into 4KB chunks for SVD view.
-* It currently does not update when the program pauses...when this is implemented, item #1 above will become a big problem.
+* It currently does not update when the program pauses...when this is implemented, item #1 above will become a big problem from performance and User experience.
 * Lifecycle is not very user-friendly. Windows should be persistent -- even across a reload/restart of VSCode.
 * Addresses are not reflected in the memory view -- they always start from `0x00000000`. I have to use a calculator to figure out which is where. I believe I had already fixed this but is not being used.
 
-It is preferable that vscode/hex-editor meets the goals or let us help in achieving that, but I am not sure we will get an agreement on the goals.
+It is preferable that vscode/hex-editor meets the goals or lets us help in achieving that, but I am not sure we will get an agreement on the goals.
 
 ## Design notes
 * We create a new extension or provide an API from the existing cortex-debug extension. We want to be a client of a debug session. We are not the primary debug adapter client which provides debug configurations, aids in launch/attach, etc. We are independent, secondary clients that work on active debug sessions and provide a service. How this service becomes available is TBD
