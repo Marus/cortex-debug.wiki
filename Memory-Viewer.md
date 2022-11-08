@@ -1,5 +1,5 @@
 # New Memory View
-Since publishing this wiki, we have moved on. Al of the ideas listed below have been implemented as a separate extension. You can see it here. https://github.com/haneefdm/memview
+Since publishing this wiki, we have moved on. Al of the ideas listed below have been implemented as a separate extension. You can see it here. https://github.com/mcu-debug/memview
 
 But please read the rest below to see why we did it.
 
