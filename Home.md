@@ -6,7 +6,7 @@ Please read the [Overview page](https://github.com/Marus/cortex-debug/wiki/Corte
 
 There are dozens of options that are more suitable for global or workspace settings. Please don't jump to configuring your `launch.json` before reviewing these settings. These are not settings you put in the `launch.json` file. They are settings for this extension and are inherited by your launch.json configurations. There are two key settings we need for the tool to even function
 * **`cortex-debug.armToolchainPath`** - there are many versions of this for customization for each OS. This is the directory that contains all the GNU toolchain executables. There are many, and currently, we rely on `gdb`, `objdump`, and `nm`. Maybe different in the future. *Note: This does not have to be ARM specific, it can be anything but we are historically built for a 32-bit ARM embedded device`
-* **`cortex-debug.armToolchainPrefix`** - Historically, the prefix was `arm-none-eabi` and this is our default. But that has been changing and there are far too many distributions with custom builds/prefixes, so you may have to customize this.
+* **`cortex-debug.armToolchainPrefix`** - Historically, the prefix was just `arm-none-eabi` for our use case and this is our default. But that has been changing and there are far too many distributions with custom builds/prefixes, so you may have to customize this. We foresee a suffix coming as well.
 
 If we cannot find the tools to find and run the GNU tools, then debugging is not possible. There are a LOT of customizations possible but following the above will simplify your getting started.
 
