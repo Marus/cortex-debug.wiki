@@ -31,8 +31,8 @@ Please review all of the other settings and this list will evolve. It is a place
 * QEMU Emulated Environment
 * Renode Emulated Environment (https://renode.io)
 
-## Publications with configuration examples you may find useful/useless (HELP NEEDED)
-Sorry to say, many are outdated and need new references
+## Publications with configuration examples you may find useful (HELP NEEDED)
+**Sorry to say, many links below are outdated and/or need new references/updates**
 * [VSCode ARM Cortex-M debugging](https://higaski.at/vscode-arm-cortex-m-debugging/)
 * [Cortex-Debug for Visual Studio Code](https://lonesometraveler.github.io/2020/03/27/debug.html)
 * [Cortex-debug debugger introduction](https://blog.csdn.net/qq_40833810/article/details/106713462)
