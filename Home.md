@@ -4,11 +4,13 @@ Please read the [Overview page](https://github.com/Marus/cortex-debug/wiki/Corte
 
 ## VSCode Settings for Cortex-Debug
 
-There are dozens of options that are suitable for global or workspace settings. While most of them can be overridden in your `launch.json`, please don't jump to configuring your `launch.json` with hard coded path-names, etc., before reviewing these settings. They are settings for this extension and some are inherited/overridable by your launch.json configurations. There are two key settings we need for this extension to even function
+There are dozens of options that are global or workspace settings. While most of them can be overridden in your `launch.json`, please don't jump to configuring your `launch.json` with hard coded path-names, etc., before reviewing these settings. They are settings for this extension and some are inherited/overridable by your launch.json configurations. There are two key settings we need for this extension to even function
 * **`cortex-debug.armToolchainPath`** - there are many versions of this for customization for each OS. This is the directory that contains all the GNU toolchain executables. There are many, and currently, we rely on `gdb`, `objdump`, and `nm`. Maybe different in the future. *Note: This does not have to be ARM specific, it can be anything but we are historically built for a 32-bit ARM embedded device`
 * **`cortex-debug.armToolchainPrefix`** - Historically, the prefix was just `arm-none-eabi` for our use case and this is our default. But that has been changing and there are far too many distributions with custom builds/prefixes, so you may have to customize this. We foresee a suffix coming as well.
 
-If we cannot find the tools to find and run the GNU tools, then debugging is not possible. There are a LOT of customizations possible but following the above will simplify your getting started. There is not also one size fits all for how to configure all your dependent tools.
+If we cannot find the tools to find and run the GNU tools, then debugging is not possible. There are a LOT of customizations possible but following the above will simplify your getting started. There is not also one size fits for how to configure all your dependent tools. Even think of symlinks on platforms that allow.
+
+There are other settings (both VSCode and launch.json) that you can painfully tailor to your needs. But the above two is what we recommend.
 
 Please review all of the other settings and this list will evolve. It is a place to look to see if you have a setting that is a bit more global than one launch configuration. `launch.json` may not always be your friend, especially in a team environment. Workspace or User settings are generally more appropriate.
 
