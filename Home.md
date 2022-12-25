@@ -2,6 +2,14 @@ Cortex-Debug is an extension to add debugging capabilities for ARM Cortex-M devi
 
 Please read the [Overview document](https://github.com/Marus/cortex-debug/wiki/Cortex-Debug-Under-the-hood) to understand this extension and the debugging process better.
 
+## VSCode Settings for Cortex-Debug
+
+There are dozens of options that are more suitable for global or workspace settings. There are two key settings we need for the tool to even function
+* **cortex-debug.armToolchainPath** - there are many versions of this for customization for each OS. This is the directory that contains all the GNU toolchain executables. There are many, and currently, we rely on `gdb`, `objdump`, and `nm`. Maybe different in the future. *Note: This does not have to be ARM specific, it can be anything but we are historically built for a 32-bit ARM embedded device`
+* **cortex-debug.armToolchainPrefix** - Historically, the prefix was `arm-none-eabi` and this is our default. But that has been changing and there are far too many distributions with custom builds/prefixes, so you may have to customize this.
+
+So, basically, 
+
 ### Supported Debug Servers/Probes
 
 * Segger J-Link GDB Server ([https://www.segger.com/](https://www.segger.com/products/debug-probes/j-link/tools/j-link-gdb-server/about-j-link-gdb-server/)) ([https://wiki.segger.com/J-Link_Visual_Studio_Code](https://wiki.segger.com/J-Link_Visual_Studio_Code)). Make sure you use the JLinkGDBServerCL.exe or JLinkGDBServerCLexe and not the GUI versions
