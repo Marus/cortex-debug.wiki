@@ -16,7 +16,7 @@ There are other settings (both VSCode and launch.json) that you can carefully ta
 
 Please review all of the other settings and this list will evolve. It is a place to look to see if you have a setting that is a bit more global than one launch configuration. `launch.json` may not always be your friend, especially in a team environment. Workspace or User settings are generally more appropriate.
 
-### Supported Debug Servers/Probes/gdb-servers
+## Supported Debug Servers/Probes/gdb-servers
 
 * Segger J-Link GDB Server ([https://www.segger.com/](https://www.segger.com/products/debug-probes/j-link/tools/j-link-gdb-server/about-j-link-gdb-server/)) ([https://wiki.segger.com/J-Link_Visual_Studio_Code](https://wiki.segger.com/J-Link_Visual_Studio_Code)). Make sure you use the JLinkGDBServerCL.exe or JLinkGDBServerCLexe and not the GUI versions
 * STMicroelectronic's ST-LINK GDB server supplied as part of the [STM32CubeIDE](https://www.st.com/en/development-tools/stm32cubeide.html) ([https://www.st.com/resource/en/user_manual/dm00613038-stm32cubeide-stlink-gdb-server-stmicroelectronics.pdf](https://www.st.com/resource/en/user_manual/dm00613038-stm32cubeide-stlink-gdb-server-stmicroelectronics.pdf))
@@ -29,7 +29,7 @@ Please review all of the other settings and this list will evolve. It is a place
 * QEMU Emulated Environment
 * Renode Emulated Environment (https://renode.io)
 
-### Publications with configuration examples you may find useful
+## Publications with configuration examples you may find useful
 * [VSCode ARM Cortex-M debugging](https://higaski.at/vscode-arm-cortex-m-debugging/)
 * [Cortex-Debug for Visual Studio Code](https://lonesometraveler.github.io/2020/03/27/debug.html)
 * [Cortex-debug debugger introduction](https://blog.csdn.net/qq_40833810/article/details/106713462)
