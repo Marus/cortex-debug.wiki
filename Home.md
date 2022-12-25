@@ -12,7 +12,7 @@ There are dozens of options that are global or workspace settings. While most of
 
 There are a LOT of customizations possible but following the above will simplify your *getting started*. There is no one-size-fits-all for how to configure all your dependent tools. Consider using symlinks on platforms that allow them.
 
-There are other settings (both VSCode and launch.json) that you can painfully tailor to your needs. But the above two are what we recommend.
+There are other settings (both VSCode and launch.json) that you can carefully tailor to your needs. But the above two are what we recommend.
 
 Please review all of the other settings and this list will evolve. It is a place to look to see if you have a setting that is a bit more global than one launch configuration. `launch.json` may not always be your friend, especially in a team environment. Workspace or User settings are generally more appropriate.
 
