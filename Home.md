@@ -8,7 +8,7 @@ There are dozens of options that are global or workspace settings. While most of
 * **`cortex-debug.armToolchainPath`** - there are many versions of this for customization for each OS. This is the directory that contains all the GNU toolchain executables. There are many, and currently, we rely on `gdb`, `objdump`, and `nm`. Maybe different in the future.
   * You don't need this setting if all the GNU executables are already in your PATH and have the default prefix
   * *Note: This doesn't have to be ARM specific, it can be anything but we are historically built for a 32-bit ARM embedded device`* Naming of the setting is historical
-* **`cortex-debug.armToolchainPrefix`** - Historically, the prefix was just `arm-none-eabi` for our use case and this is our default. But that has been changing and there are far too many distributions with custom builds/prefixes, so you may have to customize this. We foresee a suffix coming as well.
+* **`cortex-debug.armToolchainPrefix`** - Historically, the prefix was just `arm-none-eabi` for our use case is the default. But that has been changing and there are far too many distributions with custom builds/prefixes, so you may have to customize this. We foresee a suffix coming as well.
 
 **If we cannot find the required GNU tools, then debugging is not possible.**
 
