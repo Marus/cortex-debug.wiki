@@ -61,7 +61,7 @@ Please review all of the other settings and this list will evolve. It is a place
 * Black Magic Probe Embedded GDB server (https://github.com/blacksphere/blackmagic/wiki)
 * PyOCD (https://github.com/mbedmicro/pyOCD)
 * OpenOCD (Note: Please use the latest version, 0.11.0 when writing this, [prebuilt binaries for Windows](https://github.com/ntfreak/openocd/releases/tag/v0.11.0))
-  * Many vendors (ST, Cypress/Infineon, MicroSemi FPGAs) ship their own modified versions of OpenOCD. You must use their version to be fully compatible with their devices.
+  * Many vendors (ST, Cypress/Infineon, MicroSemi FPGAs) ship their own modified versions of OpenOCD. You must use their version to be fully compatible with their devices. They may have custom additions to the OpenOCD executable but also have config files that they know work and that is what they expect you to use. If a vendor has an Eclipse GUI you can see how OpenOCD is configured and the path to the OpenOCD executable in their Debug Configurations.
 * QEMU Emulated Environment
 * Renode Emulated Environment (https://renode.io)
 
