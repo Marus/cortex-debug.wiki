@@ -125,6 +125,6 @@ You can have text-based windows (also called consoles) or graphs/plots
 ## RTT Windows
 These are similar to the SWO windows but the source of the data is different
 ## Managing chained configurations
-This part helps coordinate between chained configurations as well as handle multiple un-related sessions.
+This part helps coordinate between chained configurations as well as handle multiple un-related sessions. See https://github.com/Marus/cortex-debug/wiki/Multi-core-debugging
 ## Managing settings
 When some settings change, the backend is notified of such changes.
