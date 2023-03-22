@@ -1,4 +1,4 @@
-This is a feature that involves both Cortex-Debug and VSCode. Note that all the presentation, User interface is done by VSCode, while we provide the data to present.
+This is a feature that involves both Cortex-Debug and VSCode. Note that all the presentation and user interface are handled by VSCode, while we provide the data to present.
 
 While in a debug session and in a paused state, you can invoke the disassembler and view the disassembly for that source code. This `Disassembly` view is provided by Microsoft/VSCode and I would still consider it a work in progress but it has been functional thus far. Cortex-Debug provides the backend and VSCode provides the window/menus that you interact with. Here are the features thus far
 * Trigger Disassembly either from the editor or in the `CALL STACK` window by right-clicking on any frame of any thread. This will make the Disassembly window appear.
