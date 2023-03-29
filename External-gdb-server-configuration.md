@@ -4,7 +4,7 @@ This type of gdb-server is run by the user manually and all options are controll
 
 Another use case for `"external"` is that the server is going to run on another computer
 
-With a rare exception, a gdb-server opens a TCP port for GDB to connect to. For example port 3333. So, you must let cortex-debug know which port it is. This is done by setting `"gdbTarget": "host:port"`. For example `"gdbTarget": "localhost:3333"
+With a rare exception, a gdb-server opens a TCP port for GDB to connect to. For example port 3333. So, you must let cortex-debug know which port it is. This is done by setting `"gdbTarget": "host:port"`. For example `"gdbTarget": "localhost:3333"`
 
 ## Overriding default behavior for `launch`, `reset`, and `restart`.
 
