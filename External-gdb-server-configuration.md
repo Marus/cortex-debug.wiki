@@ -1,4 +1,4 @@
-# How to use `"servertype": "external"` and how it relates to `"gdbTarget"`
+## How to use `"servertype": "external"` and how it relates to `"gdbTarget"`
 
 This type of gdb-server is run by the user manually and all options are controlled by the user. Normally, with gdb-servers we know about, we know which commands to send (via) gdb to do a reset and halt. But when the `servertype` is external, we have no idea and the default commands mimic what we do for openocd since it is most widely used. But this is frequently wrong since there are so many other gdb-servers including custom ones that we do not know about.
 
