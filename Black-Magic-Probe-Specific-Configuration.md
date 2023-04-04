@@ -13,20 +13,16 @@ A BMP-based *launch.json* configuration could look like this:
     "name": "BMP attach",
     "cwd": "${workspaceRoot}",
     "executable": "${workspaceRoot}/build/binaryToDebug.elf",
-    "request": "attach",
+    "request": "attach",    // "launch" also works perhaps
     "type": "cortex-debug",
     "servertype": "bmp",
     "interface": "swd",
     "device": "STM32F407",
-    "BMPGDBSerialPort": "espressif:2345",
-    "runToMain": true,
+    "BMPGDBSerialPort": "espressif:2345",  // Use whatever serial port makes sense for your OS and BMP setup
+    "runToEntryPoint": "main",
     "preLaunchCommands": [
-        "set async-remote false",
-        "set remote-timeout 20"
-    ],
-    "preRestartCommands": [
-        "enable breakpoint",
-        "break main"
+        "set async-remote false",    // Not sure this is needed, but someone added it
+        "set remote-timeout 20"      // Not sure this is needed either.
     ]
 }
 ```
