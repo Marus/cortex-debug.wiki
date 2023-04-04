@@ -10,20 +10,29 @@ A BMP-based *launch.json* configuration could look like this:
 
 ```json
 {
-    "name": "BMP attach",
-    "cwd": "${workspaceRoot}",
-    "executable": "${workspaceRoot}/build/binaryToDebug.elf",
-    "request": "attach",    // "launch" also works perhaps
+    "name": "BMP Attach",
     "type": "cortex-debug",
     "servertype": "bmp",
+    "request": "attach",
+    "cwd": "${workspaceRoot}",
+    "executable": "${workspaceRoot}/build/blink2.elf", // replace with your executable
     "interface": "swd",
-    "device": "STM32F407",
-    "BMPGDBSerialPort": "espressif:2345",  // Use whatever serial port makes sense for your OS and BMP setup
+    "device": "STM32F103",
+    "BMPGDBSerialPort": "/dev/cu.usbmodem4C99B0AB1", // Use whatever serial port makes sense for your OS and BMP setup
     "runToEntryPoint": "main",
-    "preLaunchCommands": [
-        "set async-remote false",    // Not sure this is needed, but someone added it
-        "set remote-timeout 20"      // Not sure this is needed either.
-    ]
+},
+{
+    "name": "BMP Debug",
+    "type": "cortex-debug",
+    "servertype": "bmp",
+    "request": "launch",
+    "cwd": "${workspaceRoot}",
+    "executable": "${workspaceRoot}/build/blink2.elf", // replace with your executable
+    "preLaunchTask": "Build STM", // using stm32-for-vscode extension, this is the build task
+    "interface": "swd",
+    "device": "STM32F103",
+    "BMPGDBSerialPort": "/dev/cu.usbmodem4C99B0AB1", // Use whatever serial port makes sense for your OS and BMP setup
+    "runToEntryPoint": "main" // runToMain is deprecated.
 }
 ```
 
