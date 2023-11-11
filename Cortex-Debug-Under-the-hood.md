@@ -1,6 +1,6 @@
 It may be helpful if you understand what Cortex-Debug does and some of the things under the hood. Unlike other IDEs (which VSCode is not an IDE), there are no dialog boxes, and tons of buttons/menus, here. But there is a lot of flexibility built-in, perhaps rarely needed.
 
-This document is not a list of features. It may help you extract the best of this extension after reading this. Please read this document before submitting issues
+This document is not a list of features. It may help you extract the best of this extension after reading this. Please read this document before submitting issues. Also, see read about the [various properties/attributes](https://github.com/Marus/cortex-debug/blob/master/debug_attributes.md) mentioned below.
 
 Before we delve into the process, we need to define what it is we are debugging
 # Debug file(s)
