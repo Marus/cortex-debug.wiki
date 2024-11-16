@@ -5,7 +5,7 @@ These settings were extracted by using the [new STM32 VS Code extension](https:/
 1. Download and install the latest STM32CubeCLT installer from <https://www.st.com/en/development-tools/stm32cubeclt.html>
 2. Restart Windows in order to reload your system environment variables.
 
-   On Linux, you might need to manually define the appropriate environment variable yourself, as in:
+   On Linux, you might need to manually define the appropriate environment variable yourself, something like this, but making sure you have the correct installation path:
 
    ```shell
    echo "export STM32CLT_PATH=/opt/st/stm32cubeclt_1.16.0" >> ~/.bashrc
