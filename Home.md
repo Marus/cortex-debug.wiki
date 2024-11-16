@@ -23,7 +23,7 @@ Please review all of the other settings and this list will evolve. It is a place
 ## Supported Debug Servers/Probes/gdb-servers
 
 * Segger J-Link GDB Server ([https://www.segger.com/](https://www.segger.com/products/debug-probes/j-link/tools/j-link-gdb-server/about-j-link-gdb-server/)) ([https://wiki.segger.com/J-Link_Visual_Studio_Code](https://wiki.segger.com/J-Link_Visual_Studio_Code)). Make sure you use the JLinkGDBServerCL.exe or JLinkGDBServerCLexe and not the GUI versions
-* STMicroelectronic's ST-LINK GDB server supplied as part of the [STM32CubeIDE](https://www.st.com/en/development-tools/stm32cubeide.html) ([https://www.st.com/resource/en/user_manual/dm00613038-stm32cubeide-stlink-gdb-server-stmicroelectronics.pdf](https://www.st.com/resource/en/user_manual/dm00613038-stm32cubeide-stlink-gdb-server-stmicroelectronics.pdf))
+* STMicroelectronic's [ST-LINK GDB server](https://www.st.com/resource/en/user_manual/dm00613038-stm32cubeide-stlink-gdb-server-stmicroelectronics.pdf) supplied as part of the [STM32CubeIDE](https://www.st.com/en/development-tools/stm32cubeide.html), or the new [STM32CubeCLT (command-line tools)](https://www.st.com/en/development-tools/stm32cubeclt.html) (see the specific STM32CuteCLT wiki page for suggested settings).
 * PE-Micro GDB Server (http://www.pemicro.com)
 * Texane's St-Link Utils (https://github.com/stlink-org/stlink)
 * Black Magic Probe Embedded GDB server (https://github.com/blacksphere/blackmagic/wiki)
