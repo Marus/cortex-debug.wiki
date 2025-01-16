@@ -71,6 +71,10 @@ ITM_SendChar(character);
 
 # Advanced Decoder Creation
 
+We don't have any real documentation. But here are some contributions from users (should work for both RTT and SWO)
+
+https://github.com/Marus/cortex-debug/issues/104#issuecomment-1450108082
+
 # Output Graphing {#graphing}
 
 ## Example of a time series graph with two lines
