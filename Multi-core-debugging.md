@@ -94,8 +94,14 @@ There are instances where some peripherals may only be accessible from a given c
 
 * **RTT & SWO**: RTT and SWO are session aware. i.e., each session can have such a thing or not. Normally, there is one instance of RTT and SWO for the entire processor. But having multiple processors with their own RTT/SWO can also work. On a single device, please make sure that SWO/RTT are handled just by one session in the group...there is nothing in the extension that prevents it if your gdb-server and device can support that.
 
-## ST-Link notes
+## JLink notes
 
+JLink is one gdb-server that is different from other servers. It treats each core as if it is a separate MCU. You have to do two things
+
+1. You have to set `"detached": true`
+2. You may have to set `targetProcessor: 0` for all cores since each core (pseudo-MCU) is treated as a separate MCU.
+
+## ST-Link notes
 
 STMicroelectronics has a couple of dual-core micocontrollers in its portfolio. Below is an example of using Cortex-Debug to work on an STM32WL55 which has a Cortex-M4 and a Cortex-M0+. Following instructions should be valid for STM32WB series and maybe other dual core MCUs from STMicro.
 
