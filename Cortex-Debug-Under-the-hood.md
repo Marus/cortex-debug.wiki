@@ -53,7 +53,7 @@ GDB is started, putting it in machine interface mode, and issuing some basic com
 This is required for displaying global/static variables and for disassembly later.
 
 ## Start the gdb-server
-This is actually a complicated process. Most gdb-servers communicate using TCP ports and so we try to find and allocate the required number of ports. In this system, port numbers are not hard coded. The server is launched, and we look at stdout/stderr for an indication that a TCP server has started on the specified TCP port. Every server outputs something different but we know about this.
+This is actually a complicated process. Most gdb-servers communicate using TCP ports and so we try to find and allocate the required number of ports. In this system, port numbers are not hard-coded. The server is launched, and we look at stdout/stderr for an indication that a TCP server has started on the specified TCP port. Every server outputs something different but we know about this.
 
 *At this point, an event is generated to indicate to the frontend that any chained configurations subscribed to the `postStart` event can start*
 
@@ -61,7 +61,7 @@ This is actually a complicated process. Most gdb-servers communicate using TCP p
 A series of commands are assembled to be passed to gdb (and some to the gdb-server via gdb). In most cases, the word `Launch` can be substituted with `Attach`
 
 0. Some basic commands like loading utility gdb-scripts and commands for setting radix.
-1. Connect GDB to the gdb-server using a command that looks like `target-select extended-remote 50000`. This will ask gdb to communicate using TCP port 50000 to talk to the gdb-server. Note that this same TCP number has been given to the gdb-server where it has already started a gdb-server
+1. Connect GDB to the gdb-server using a command that looks like `target-select extended-remote 50000`. This will ask gdb to communicate using TCP port 50000 to talk to the gdb-server. Note that this same TCP number has been given to the gdb-server where it has already started a gdb-server. Some gdb-servers (OpenOCD) require gdb to respond with an ACK immediately after a connection is established or the connection is closed.
 2. `preLaunchCommands`: A user-defined set of commands that should be used before gdb connects to the gdb-server
 3. Built-in launch/attach commands or `overrideLaunchCommands`: The builtin launch commands look like the following<br>
     ```
