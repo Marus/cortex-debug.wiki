@@ -94,16 +94,18 @@ There are multiple options here and they are presented in the order of priority
 
 After this, it is all normal operation.
 # Restart or Reset
-Differences: `Restart` is something VSCode controls and its behavior has been changing but may invoke your `preLaunchTask` which typically does a build if you had it. `Reset` is something added by Cortex-Debug which as the name suggests simply does a reset. After VSCode is done with its thing, it lets Cortex-Debug finish the `Restart`. For Cortex-Debug, they mean the same thing. Most people prefer the `Reset` button as it is generally faster and more meaningful. The Reset process is as follows
- ## Collect gdb+gdb-server commands for Reset/Restart
+
+Differences: `Restart` is something VSCode controls, and its behavior has been changing, and may invoke your `preLaunchTask` which typically does a build if you have one. `Reset` is something added by Cortex-Debug which as the name suggests simply does a reset. After VSCode is done with its thing, it lets Cortex-Debug finish the `Restart`. For Cortex-Debug, they mean the same thing. Most people prefer the `Reset` button as it is generally faster and more meaningful. The `Reset` process is as follows
+
+## Collect gdb+gdb-server commands for Reset/Restart
  1. `preRestartCommands`: A user-defined set of commands that should be used before a reset
  2. Built-in launch/attach commands or `overrideRestartCommands`: The built-in commands look like the following<br>
     ```
     monitor reset halt
     ```
-   The objective is to halt and reset and the PC should be at the reset handler. You can override this with a set of your own commands. Even an empty set.
+    The objective is to halt and reset, the PC should be at the reset handler. You can override this with a set of your own commands. Even an empty set.
 
- 3. `postRestartCommands`: A user-defined set of commands that should be used after a reset
+ 3. `postResetCommands`: A user-defined set of commands that should be used after a reset
 
 ## Session Termination
 This depends on the kind of termination requested. `Stop` or `Disconnect` using VSCode language. If you hover on that little red box to stop the session you can see the two types of termination. `Stop` simply means stop the program, in the embedded world, we leave the program in a halted state. `Disconnect` in gdb language means `detach` and this means leave the program in a running state. But to do this, the gdb-server has to co-operate and do its part. We issue the necessary `gdb` commands but it is really up to the gdb-server to do the right thing. Most gdb-servers are out of spec/convention and don't make the distinction which is unfortunate.
